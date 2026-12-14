@@ -58,7 +58,7 @@
     "l": "Over the best tree baseline (95.4%)"
    },
    {
-    "v": "14.7 ms",
+    "v": "< 20 ms",
     "l": "P99 on-device inference, 172K parameters"
    }
   ],
@@ -73,7 +73,7 @@
    },
    {
     "k": "Target",
-    "v": "F1 of at least 0.95 to ship. Result: 97.7% held out, 14.7 ms at P99 on the device."
+    "v": "F1 of at least 0.95 to ship. Result: 97.7% held out, under 20 ms at P99 on the device."
    }
   ],
   "broke": [
