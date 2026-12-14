@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-ink: #f2f2f2;
+  --color-mute: #a8a8a8;
+  --color-soft: #b5b5b5;
+  --color-dim: #959595;
+  --color-base: #121212;
+  --color-panel: #161616;
+}
+
+html { scroll-behavior: smooth; background: var(--color-base); }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #121212 0%, #151515 40%, #3b3b3b 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: #fff; }
+:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+
+.eyebrow { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-mute); }
+.label { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-mute); }
+.rule { border-top: 1px solid rgba(255,255,255,0.12); }
+.ln { border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 4px; transition: border-color .3s; }
+.ln:hover { border-bottom-color: var(--color-ink); }
+
+/* Motion */
+@keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(60px,-40px) scale(1.15); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes rise { 0%,100% { transform: scaleY(.4); } 50% { transform: scaleY(1); } }
+@keyframes chase { 0% { left: 20%; } 100% { left: 76%; } }
+@keyframes peek {
+  0%,100% { opacity: 0; transform: translate(-50%,-50%) scale(.94); }
+  50% { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+.amb { animation: drift 22s ease-in-out infinite; }
+.spin { animation: spin 90s linear infinite; }
+.spin-60 { animation: spin 60s linear infinite; }
+.spin-50 { animation: spin 50s linear infinite; }
+.spinr { animation: spin 40s linear infinite reverse; }
+.float { animation: float 6s ease-in-out infinite; }
+.bar { transform-origin: bottom; animation: rise 3.6s ease-in-out infinite; }
+.run { animation: chase 5s cubic-bezier(.6,0,.4,1) infinite alternate; }
+
+/* Header dropdown */
+.ddw { position: relative; }
+.dd { opacity: 0; visibility: hidden; transform: translateY(6px); transition: all .3s; }
+.ddw:hover .dd, .ddw:focus-within .dd, .ddw.open .dd { opacity: 1; visibility: visible; transform: none; }
+
+/* Home: product list with hover blur */
+.fx, .row { transition: filter .6s ease, opacity .6s ease; }
+.pg:has(.row:hover) .fx { filter: blur(6px); opacity: .4; }
+.list:has(.row:hover) .row:not(:hover) { filter: blur(4px); opacity: .25; }
+.row .nm { transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.row:hover .nm { transform: scale(1.04); }
+.prev { opacity: 0; transform: translate(-50%,-50%) scale(.94); transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.row:hover .prev { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.sub { opacity: 0; transform: translateY(6px); transition: opacity .5s, transform .6s; }
+.row:hover .sub { opacity: 1; transform: none; }
+@media (hover: none) {
+  .sub { opacity: 1; transform: none; }
+  .prev { animation: peek linear both; animation-timeline: view(); animation-range: cover 25% cover 75%; }
+}
+
+/* Case pages */
+.media .art { transition: opacity .7s, transform 1s cubic-bezier(.2,.8,.2,1); }
+.media:hover .art { opacity: 0; transform: scale(1.04); }
+@media (hover: none) { .media .art { opacity: 0; } }
+.acc { transition: background .4s; }
+.acc:hover { background: rgba(255,255,255,0.03); }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details .sign::after { content: "+"; }
+details[open] .sign::after { content: "\2212"; }
+.strike { text-decoration: line-through; }
+
+/* Eval pack tables */
+.tr { transition: background .3s; }
+.tr:hover { background: rgba(255,255,255,0.03); }
+th, td { text-align: left; vertical-align: top; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .amb, .spin, .spin-60, .spin-50, .spinr, .float, .bar, .run, .prev { animation: none; }
+}

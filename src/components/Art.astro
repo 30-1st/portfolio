@@ -1,0 +1,46 @@
+---
+// Monochrome overlay shown over each concept video until hover.
+interface Props { variant: string }
+const { variant } = Astro.props;
+const bg = variant === "blobs" ? "#0C0C0C" : "radial-gradient(circle at 50% 50%, #1A1A1A, #0C0C0C 70%)";
+---
+<div class="art pointer-events-none absolute inset-0" aria-hidden="true" style={`background:${bg}`}>
+  {variant === "rings" && (
+    <>
+      <div class="spin-60 absolute top-1/2 left-1/2 -mt-[17%] -ml-[17%] aspect-square w-[34%] rounded-full border border-dashed border-white/20"></div>
+      <div class="spinr absolute top-1/2 left-1/2 -mt-[11%] -ml-[11%] aspect-square w-[22%] rounded-full border border-white/15"></div>
+      <div class="absolute top-1/2 left-1/2 -mt-[7px] -ml-[7px] h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_60px_20px_rgba(255,255,255,0.35)]"></div>
+    </>
+  )}
+  {variant === "floats" && (
+    <>
+      <div class="float absolute top-[22%] left-[26%] h-[15%] w-[40%] rounded-[14px] border border-white/30 bg-white/[0.06]"></div>
+      <div class="float absolute top-[42%] left-[32%] h-[15%] w-[40%] rounded-[14px] border border-white/20 bg-white/[0.03]" style="animation-delay:-2s"></div>
+      <div class="float absolute top-[62%] left-[38%] h-[15%] w-[40%] rounded-[14px] border border-white/10" style="animation-delay:-4s"></div>
+    </>
+  )}
+  {variant === "bars" && (
+    <div class="absolute right-[30%] bottom-[26%] left-[30%] flex h-[44%] items-end gap-3.5">
+      <div class="bar h-[40%] flex-1 rounded-md bg-white/15"></div>
+      <div class="bar h-[62%] flex-1 rounded-md bg-white/20" style="animation-delay:-0.7s"></div>
+      <div class="bar h-[50%] flex-1 rounded-md bg-white/20" style="animation-delay:-1.4s"></div>
+      <div class="bar h-full flex-1 rounded-md bg-white/85" style="animation-delay:-2.1s"></div>
+      <div class="bar h-[70%] flex-1 rounded-md bg-white/25" style="animation-delay:-2.8s"></div>
+    </div>
+  )}
+  {variant === "chase" && (
+    <>
+      <svg class="spin-50 absolute top-1/2 left-1/2 -mt-[17%] -ml-[17%] w-[34%]" viewBox="0 0 200 200"><polygon points="100,6 194,100 100,194 6,100" fill="none" stroke="#FFFFFF" stroke-opacity="0.18"></polygon><polygon points="100,40 160,100 100,160 40,100" fill="none" stroke="#FFFFFF" stroke-opacity="0.1"></polygon></svg>
+      <div class="absolute top-[72%] right-[20%] left-[20%] h-px bg-white/20"></div>
+      <div class="run absolute top-[calc(72%-5px)] h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_30px_8px_rgba(255,255,255,0.35)]"></div>
+      <div class="run absolute top-[calc(72%-5px)] -ml-11 h-2.5 w-2.5 rounded-full border border-white" style="animation-delay:-0.3s"></div>
+    </>
+  )}
+  {variant === "blobs" && (
+    <>
+      <div class="amb absolute top-[20%] left-[22%] h-[56%] w-[34%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.18),transparent)]"></div>
+      <div class="amb absolute top-[30%] left-[46%] h-[52%] w-[32%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.1),transparent)]" style="animation-delay:-9s"></div>
+    </>
+  )}
+  <span class="eyebrow absolute bottom-[22px] left-6 !text-[12px] max-sm:hidden">Hover to play</span>
+</div>

@@ -1,0 +1,73 @@
+---
+import "@fontsource/inter/300.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "../styles/global.css";
+import projects from "../data/projects.json";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/media/kymarli-fisher.jpg", Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#121212" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="pg">
+      <header class="sticky top-0 z-50 bg-[rgba(18,18,18,0.6)] backdrop-blur-[18px]">
+        <nav class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-5 px-4 py-[18px] sm:px-8 sm:py-[22px]">
+          <a href="/" class="flex items-center gap-3.5 text-[15px] font-medium tracking-[0.01em]">
+            <img src="/media/kymarli-fisher.jpg" alt="Kymarli Fisher" width="36" height="36" class="h-9 w-9 rounded-full border border-white/20 object-cover" />
+            Kymarli Fisher
+          </a>
+          <div class="flex flex-wrap items-center gap-6 text-sm sm:gap-8">
+            <div class="ddw">
+              <button type="button" class="cursor-pointer border-0 bg-transparent py-2 text-ink" aria-haspopup="true" aria-expanded="false" data-dd>Work</button>
+              <div class="dd absolute top-full -left-[18px] flex w-[200px] flex-col rounded-[14px] border border-white/10 bg-panel p-2.5">
+                {projects.map((p) => <a href={`/work/${p.slug}/`} class="px-3 py-2.5">{p.name}</a>)}
+              </div>
+            </div>
+            <a href="/#about">About</a>
+            <a href="/#contact">Contact</a>
+            <a href="/Kymarli-Fisher-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </div>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <slot name="footer" />
+    </div>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>("[data-dd]");
+      const wrap = btn?.closest(".ddw");
+      btn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = wrap?.classList.toggle("open") ?? false;
+        btn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", () => {
+        wrap?.classList.remove("open");
+        btn?.setAttribute("aria-expanded", "false");
+      });
+    </script>
+  </body>
+</html>

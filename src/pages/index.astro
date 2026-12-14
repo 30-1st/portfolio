@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+import projects from "../data/projects.json";
+---
+<Layout title="Kymarli Fisher · AI products" description="Kymarli Fisher builds AI products and makes the calls that decide what ships. Decisions, evals and failure stories from five products.">
+  <section class="fx relative overflow-hidden">
+    <div class="amb pointer-events-none absolute -top-40 left-1/2 -ml-[380px] h-[760px] w-[760px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.08),transparent)]" aria-hidden="true"></div>
+    <svg class="spin pointer-events-none absolute top-1/2 left-1/2 -mt-[min(310px,45vw)] -ml-[min(310px,45vw)] h-[min(620px,90vw)] w-[min(620px,90vw)]" aria-hidden="true" viewBox="0 0 600 600"><circle cx="300" cy="300" r="290" fill="none" stroke="#FFFFFF" stroke-opacity="0.07"></circle><circle cx="300" cy="300" r="220" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-dasharray="1 8"></circle><circle cx="300" cy="10" r="3" fill="#FFFFFF" fill-opacity="0.5"></circle></svg>
+    <div class="relative mx-auto max-w-[1200px] px-4 pt-40 pb-44 text-center sm:px-8 sm:pt-[220px] sm:pb-[240px]">
+      <p class="eyebrow mb-10">New York City metro · Remote</p>
+      <h1 class="mx-auto my-0 max-w-[900px] text-[clamp(46px,8.4vw,84px)] leading-[1.02] font-light tracking-[-0.04em]">Product thinking with an engineer's hands.</h1>
+      <p class="mx-auto mt-10 mb-0 max-w-[520px] text-[clamp(18px,2.2vw,20px)] leading-[1.6] font-light text-mute">I build AI products and make the calls that decide what ships.</p>
+    </div>
+  </section>
+
+  <section id="work" class="mx-auto max-w-[1200px] px-4 pt-10 pb-40 text-center sm:px-8 sm:pb-[200px]">
+    <p class="fx eyebrow mb-12">Products</p>
+    <div class="list">
+      {projects.map((p) => (
+        <a class="row relative block py-8 sm:py-10" href={`/work/${p.slug}/`}>
+          <video class="prev absolute top-1/2 left-1/2 z-0 aspect-[16/10] w-[min(440px,86vw)] rounded-2xl border border-white/10 object-cover shadow-[0_50px_100px_-30px_rgba(0,0,0,0.9)]" src={`/media/${p.slug}.mp4`} poster={`/media/${p.slug}.jpg`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <span class="nm relative z-[1] inline-block text-[clamp(48px,9vw,76px)] leading-none font-light tracking-[-0.035em] [text-shadow:0_2px_40px_rgba(0,0,0,0.7)]">{p.name}</span>
+          <span class="sub relative z-[1] mt-3.5 block text-[15px] font-light text-[#C8C8C8] [text-shadow:0_2px_20px_rgba(0,0,0,0.9)]">{p.sub}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section id="about" class="fx mx-auto max-w-[1200px] px-4 pt-10 pb-40 text-center sm:px-8 sm:pb-[200px]">
+    <p class="eyebrow mb-12">About</p>
+    <p class="mx-auto my-0 max-w-[860px] text-[clamp(22px,3vw,30px)] leading-[1.45] font-light tracking-[-0.015em]">I take AI products from idea to launch: the spec, the model, the evals and the go-to-market. Five so far, across hospitality, the creator economy, gaming and consumer privacy.</p>
+    <p class="mx-auto mt-9 mb-0 max-w-[680px] text-lg leading-[1.7] font-light text-mute">Before AI, I ran e-commerce products end to end, managed creator brands and led a sales team, so distribution, pricing and platform rules are in my specs from the first draft.</p>
+    <p class="mt-8 mb-0 text-xs tracking-[0.18em] text-mute uppercase">Certified · IBM Machine Learning with Python</p>
+  </section>
+
+  <section id="contact" class="fx relative overflow-hidden">
+    <div class="amb pointer-events-none absolute top-1/2 left-1/2 -mt-[380px] -ml-[380px] h-[760px] w-[760px] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.08),transparent)]" aria-hidden="true"></div>
+    <div class="relative mx-auto flex max-w-[1200px] flex-col items-center gap-9 px-4 py-32 text-center sm:px-8 sm:py-40">
+      <div class="relative p-[18px]">
+        <svg class="spin absolute inset-0 h-full w-full" aria-hidden="true" viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-dasharray="1 6"></circle></svg>
+        <img src="/media/kymarli-fisher.jpg" alt="Kymarli Fisher" width="220" height="220" loading="lazy" class="block h-[220px] w-[220px] rounded-full border border-white/15 object-cover" />
+      </div>
+      <p class="m-0 text-[40px] leading-[1.2] font-light tracking-[-0.025em]">Kymarli Fisher</p>
+      <div class="flex flex-wrap justify-center gap-9 text-[15px]">
+        <a class="ln" href="mailto:kymarlifisher15@gmail.com">kymarlifisher15@gmail.com</a>
+        <a class="ln" href="https://github.com/30-1st" target="_blank" rel="noopener">GitHub</a>
+        <a class="ln" href="/Kymarli-Fisher-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <footer slot="footer" class="fx border-t border-white/10">
+    <div class="mx-auto max-w-[1200px] px-4 pt-14 pb-12 text-center text-[13px] leading-[1.8] text-soft sm:px-8">
+      <p class="mt-0 mb-4 tracking-[0.18em] uppercase">Tech stack</p>
+      <p class="mx-auto my-0 max-w-[820px]">PyTorch, scikit-learn, TensorFlow, LangChain, RAG with pgvector, MLflow, Grok, Gemini · Supabase, FastAPI, Colyseus, Zod, SQL, R · React, TypeScript, Vite, Tailwind, Three.js · Cloudflare, Railway, Docker, Kubernetes, GitHub Actions, Langfuse, C++</p>
+      <p class="mt-10 mb-0">© 2026 Kymarli Fisher</p>
+    </div>
+  </footer>
+</Layout>

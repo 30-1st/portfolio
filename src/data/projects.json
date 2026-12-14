@@ -1,0 +1,606 @@
+[
+ {
+  "slug": "raeiphi",
+  "name": "RAEIPHI",
+  "art": "rings",
+  "sub": "Occupancy from WiFi signals, no cameras",
+  "eyebrow": "ML · Hardware · SaaS · 2026",
+  "summary": "Occupancy sensing from WiFi signals, <span class=\"text-ink\">with no cameras or wearables.</span> Built for hotels that run without front-desk staff.",
+  "links": [
+   {
+    "label": "Live site ↗",
+    "href": "https://raeiphi.xyz",
+    "external": true
+   }
+  ],
+  "notes": [
+   "Private repo, walkthrough on request"
+  ],
+  "hypothesis": "Operators will adopt occupancy data that can't be turned into surveillance.",
+  "evidence": "model accuracy on synthetic data. Field validation on real nodes is next.",
+  "measuredTitle": "How I measured it",
+  "next": "Field data from ESP32 nodes, a retrain on it, and real-world accuracy published next to the synthetic figure.",
+  "builtWith": "React, Three.js, Supabase, pgvector, PyTorch, scikit-learn, TensorFlow, MLflow, FastAPI, LangChain, Docker, Kubernetes, GitHub Actions and C++17",
+  "decisions": [
+   {
+    "label": "Strategy",
+    "call": "Chose WiFi sensing over cameras.",
+    "chose": "WiFi signal sensing (CSI) on low-cost nodes",
+    "over": "Cameras, or manual check-ins",
+    "why": "A camera answers the occupancy question and raises a privacy one. WiFi signals can’t be reconstructed into images or audio.",
+    "cost": "A harder modeling problem, and accuracy I had to prove.",
+    "result": "Privacy moved from a disclaimer to the pitch."
+   },
+   {
+    "label": "Technical",
+    "call": "Built a hardware simulator before the hardware.",
+    "chose": "Five simulated scenarios behind one ingestion function",
+    "over": "Waiting on devices",
+    "why": "Every layer receives data in the shape real nodes will send.",
+    "cost": "Training data stays synthetic until field data arrives.",
+    "result": "Database, agent, 3D live view and ML pipeline shipped hardware-free."
+   },
+   {
+    "label": "Market · changed",
+    "call": "Moved the primary market to staffless hotels.",
+    "chose": "Staffless hotels first",
+    "over": "Short-term rental hosts first",
+    "why": "Without a front desk, occupancy is an operating input rather than a nice-to-have.",
+    "cost": "Fewer buyers and longer sales cycles.",
+    "result": "Rental hosts, property managers and co-working became the sequence after it."
+   },
+   {
+    "label": "Quality",
+    "call": "Made F1 of 0.95 a release gate.",
+    "chose": "CI blocks any model under 0.95 weighted F1; lint is tracked, not blocking",
+    "over": "Manual review before release",
+    "why": "The accuracy figure appears in sales material, so it has to be enforced rather than remembered.",
+    "cost": "Every model change runs a full evaluation.",
+    "result": "The CNN replaced the tree baselines only after clearing the gate."
+   }
+  ],
+  "stats": [
+   {
+    "v": "97.7%",
+    "l": "Weighted F1, 1D CNN, held-out synthetic test set"
+   },
+   {
+    "v": "+2.3 pts",
+    "l": "Over the best tree baseline (95.4%)"
+   },
+   {
+    "v": "14.7 ms",
+    "l": "P99 on-device inference, 172K parameters"
+   }
+  ],
+  "measured": [
+   {
+    "k": "Dataset",
+    "v": "10,000 synthetic CSI samples across 52 subcarriers and 0 to 10 occupants, with a stratified held-out split."
+   },
+   {
+    "k": "Scoring",
+    "v": "Weighted F1 across 11 occupancy classes. Latency logged at P50, P95 and P99, with confidence-drift alerts in production."
+   },
+   {
+    "k": "Target",
+    "v": "F1 of at least 0.95 to ship. Result: 97.7% held out, 14.7 ms at P99 on the device."
+   }
+  ],
+  "broke": [
+   {
+    "what": "A linear model explained 32% of utilization variance across a simulated 12-property quarter.",
+    "fix": "Moved prediction to the CNN pipeline and kept the regression for descriptive reporting.",
+    "now": "Simple models are the floor I measure against, with their fit reported."
+   },
+   {
+    "what": "The ML pipeline had nothing to evaluate when model files weren’t in the repo.",
+    "fix": "Stored models as release assets and made the gate skip cleanly instead of failing.",
+    "now": "The gate runs whenever a model is present."
+   },
+   {
+    "what": "Pricing on the live site drifted from the pricing I later settled on.",
+    "fix": "Flagged for the relaunch: one pricing source feeding every page.",
+    "now": "Prices are checked across surfaces before any launch."
+   }
+  ],
+  "lessons": [
+   {
+    "learned": "A blocker you can simulate is not a blocker.",
+    "now": "I build a stand-in with one clean swap point."
+   },
+   {
+    "learned": "A metric in a pitch is a commitment.",
+    "now": "Claims I sell sit behind an automated gate."
+   },
+   {
+    "learned": "Complexity has to beat a baseline.",
+    "now": "I ship the simple model first and measure the gap."
+   }
+  ]
+ },
+ {
+  "slug": "backlot",
+  "name": "Backlot",
+  "art": "floats",
+  "sub": "A four-agent team for X, human-approved",
+  "eyebrow": "Agents · Platform policy · SaaS · 2026",
+  "summary": "A four-agent team that runs agency work on X: research, strategy and campaigns, <span class=\"text-ink\">with a person approving every step and posting by hand.</span>",
+  "links": [],
+  "notes": [
+   "Private beta",
+   "Private repo, walkthrough on request"
+  ],
+  "hypothesis": "Creators will pay for strategy they execute themselves, if every recommendation is specific to them and safe for their account.",
+  "evidence": "a private beta on real client accounts. Paid validation is next.",
+  "measuredTitle": "How I measured it",
+  "next": "A payment processor, the first paying clients, and a read on which agent moves client revenue.",
+  "builtWith": "React 19, TypeScript, Supabase, pg_cron, xAI Grok through the Vercel AI SDK, Zod, the X API, pgvector RAG over X's ranking code, Langfuse and Cloudflare Pages",
+  "decisions": [
+   {
+    "label": "Business model",
+    "call": "Built the AI team first and layered the agency on top.",
+    "chose": "Self-serve agents, with human approval at each step",
+    "over": "A traditionally staffed agency",
+    "why": "Agents carry the volume and people handle the judgment calls.",
+    "cost": "Agent quality has to earn trust before the model works.",
+    "result": "One product serves casual users, clients and the internal team."
+   },
+   {
+    "label": "Safety",
+    "call": "No automated posting, liking or messaging.",
+    "chose": "Campaign blueprints executed by hand",
+    "over": "API posting or a scheduler",
+    "why": "X restricts automated engagement, and a limited account is a lost client.",
+    "cost": "More manual work per post.",
+    "result": "Team access runs through X’s Delegate feature, so no client shares a password."
+   },
+   {
+    "label": "Policy",
+    "call": "Redesigned features that conflicted with platform terms instead of cutting them.",
+    "chose": "Reading the client’s active circle: accounts that replied or quoted in the last 30 days",
+    "over": "Pulling follower lists at about $20 a pull",
+    "why": "A higher-intent audience, collected with consent, without storing third-party networks.",
+    "cost": "A smaller pool.",
+    "result": "About $0.50 per read, and all 9 conflicting requests shipped in a compliant form."
+   },
+   {
+    "label": "Cost",
+    "call": "Capped spend per call, agent, client and month.",
+    "chose": "Layered spend caps tracked in a ledger",
+    "over": "A single monthly limit",
+    "why": "One bug or one heavy user can’t exhaust the budget.",
+    "cost": "Every feature ships with a cost estimate.",
+    "result": "$13.06 of $20 used in October across four agents."
+   },
+   {
+    "label": "Product · changed",
+    "call": "Retired a meeting feature after it shipped.",
+    "chose": "A sourced market research meeting, run by Rein",
+    "over": "The strategist’s Game Plan meeting",
+    "why": "It didn’t read as something a client would pay for.",
+    "cost": "Shipped work removed.",
+    "result": "Every figure in the replacement carries a source or is left out."
+   }
+  ],
+  "stats": [
+   {
+    "v": "16 of 20",
+    "l": "Drafts cleared every check on the first live campaign; 4 held for a missing detail"
+   },
+   {
+    "v": "$13.06",
+    "l": "October AI spend across four agents, against a $20 cap"
+   },
+   {
+    "v": "9 of 9",
+    "l": "Platform-rule conflicts resolved by redesign, none dropped"
+   }
+  ],
+  "measured": [
+   {
+    "k": "Dataset",
+    "v": "Real client accounts only, no sample clients. Every agent run traced end to end in Langfuse."
+   },
+   {
+    "k": "Scoring",
+    "v": "Code checks on every draft (character limit, disclosures, links, banned claims), then client approval rate and how much clients edit."
+   },
+   {
+    "k": "Target",
+    "v": "Zero drafts with an invented price, date or claim. First live run: 16 of 20 cleared, 4 held for the client’s input."
+   }
+  ],
+  "broke": [
+   {
+    "what": "Campaign planning timed out on 4 of 7 runs at medium reasoning.",
+    "fix": "Split campaigns into queued steps and moved planning and drafting to low reasoning.",
+    "now": "Every run is traced, so time and cost per step are visible."
+   },
+   {
+    "what": "A planned release had 9 requests that broke platform rules as written.",
+    "fix": "Reshaped each one before the build.",
+    "now": "Every request passes a platform-rules check before it’s specced."
+   },
+   {
+    "what": "The first payment processor I applied to declined the business.",
+    "fix": "Kept payments parked and moved the next evaluation to written confirmation first.",
+    "now": "Vendors are vetted in writing before any integration work."
+   }
+  ],
+  "lessons": [
+   {
+    "learned": "Platform terms are product requirements.",
+    "now": "I read them before writing the spec."
+   },
+   {
+    "learned": "A hard budget produces better architecture.",
+    "now": "I set the cap first. On-demand fetches and six-hour reuse came from it."
+   },
+   {
+    "learned": "Models are confident, not correct.",
+    "now": "Outputs pass code checks, and agents ask rather than guess."
+   }
+  ]
+ },
+ {
+  "slug": "rein",
+  "name": "Rein",
+  "art": "bars",
+  "sub": "Trend research that starts with the creators",
+  "eyebrow": "Agentic search · Pricing · Evals · 2026",
+  "summary": "Finds what's rising in a niche, <span class=\"text-ink\">who's driving it and why it works.</span> Started as a Backlot agent; now its own product.",
+  "links": [],
+  "notes": [
+   "In build",
+   "Private repo, walkthrough on request"
+  ],
+  "hypothesis": "The creators behind a trend are a stronger signal than the keywords around it.",
+  "evidence": "live tests in three niches. Paying users are next.",
+  "measuredTitle": "How I measured it",
+  "next": "A paid retest of the latest fix, the real cost of a heavy search, then the standalone site with payments.",
+  "builtWith": "TypeScript, Supabase Edge Functions, xAI Grok through the Vercel AI SDK, the X API, the YouTube Data API, X's published ranking weights, Zod, Langfuse and Cloudflare Pages",
+  "decisions": [
+   {
+    "label": "Technical · changed",
+    "call": "Rebuilt the search after a live test.",
+    "chose": "Find a niche’s creators first, then rank their recent posts",
+    "over": "Tuning the model’s built-in search, or buying a data feed",
+    "why": "In several niches the posts that travel never use the niche’s keywords.",
+    "cost": "Two paid searches per brief instead of one.",
+    "result": "Median likes on returned posts went from 2 to 5 to 47 in the first live test."
+   },
+   {
+    "label": "Strategy",
+    "call": "Launched Rein on her own, ahead of Backlot.",
+    "chose": "A standalone product that leads into Backlot",
+    "over": "A feature inside Backlot, or Backlot first",
+    "why": "The value is legible in one search, it touches no one’s account, and it sells without a call.",
+    "cost": "A second product to run.",
+    "result": "Rein became the entry point, and the rest of the team is introduced after."
+   },
+   {
+    "label": "Pricing",
+    "call": "Priced from unit cost.",
+    "chose": "Each search priced at 12 to 15x its direct cost",
+    "over": "Matching competitors, or a flat unlimited plan",
+    "why": "The margin covers fees, and the markup sets a ceiling on what one search may cost to run.",
+    "cost": "Prices move when costs move.",
+    "result": "Search design is engineered to that ceiling, and pricing was reset once real costs came in."
+   },
+   {
+    "label": "Scope · changed",
+    "call": "Limited sources to official APIs.",
+    "chose": "X and YouTube through their official APIs",
+    "over": "Every platform, or adding Google Trends",
+    "why": "TikTok and Instagram offer businesses no research access, Trends has no open API, and scraping is off the table.",
+    "cost": "Narrower coverage.",
+    "result": "Every source is licensed, stable and metered."
+   },
+   {
+    "label": "AI · designed",
+    "call": "Designed agent learning so agents propose and evals decide.",
+    "chose": "Skill proposals that must pass a golden-set eval and human review",
+    "over": "Agents rewriting their own instructions",
+    "why": "Self-improving agents drift quietly without a gate.",
+    "cost": "Slower learning.",
+    "result": "Specified for the content team: champion and challenger runs, one-step rollback. Build is next."
+   }
+  ],
+  "stats": [
+   {
+    "v": "47",
+    "l": "Median likes on returned posts, up from 2 to 5, in the first live niche test"
+   },
+   {
+    "v": "$1.03",
+    "l": "Cost of the first live brief, 197 posts read, reused free for six hours"
+   },
+   {
+    "v": "12 to 15x",
+    "l": "Target price over the direct cost of a search"
+   }
+  ],
+  "measured": [
+   {
+    "k": "Dataset",
+    "v": "Live X searches in three niches, one mainstream, every post scored and kept for 24 hours only."
+   },
+   {
+    "k": "Scoring",
+    "v": "X’s published ranking weights, normalized per hour and against each account’s usual engagement, with a cap per account."
+   },
+   {
+    "k": "Target",
+    "v": "In-niche creators in every brief, under $1.25 a brief. First live run: $1.03."
+   }
+  ],
+  "broke": [
+   {
+    "what": "The first search returned posts with 2 to 5 likes.",
+    "fix": "Rebuilt it in two steps: creators first, then their best posts.",
+    "now": "Each niche test logs median engagement and cost per brief."
+   },
+   {
+    "what": "One account filled 9 of 20 slots in a single brief.",
+    "fix": "Capped each account at 2 rising posts and 3 overall.",
+    "now": "Per-account caps run in code on every brief."
+   },
+   {
+    "what": "A smaller niche returned only small accounts on its first run.",
+    "fix": "One search per phrase, and a creator pick that weighs audience size against post quality.",
+    "now": "The newest fix is queued for a paid retest before I call it done."
+   }
+  ],
+  "lessons": [
+   {
+    "learned": "One cheap live test can overturn a design.",
+    "now": "I test on real data before I build."
+   },
+   {
+    "learned": "Price is a design constraint.",
+    "now": "I set the price from unit cost and engineer to that ceiling."
+   },
+   {
+    "learned": "Screens built before the agent show placeholders, not value.",
+    "now": "I build the agent on a plain page first."
+   }
+  ]
+ },
+ {
+  "slug": "caedes-row",
+  "name": "Caedes Row",
+  "art": "chase",
+  "sub": "A one-on-one mind game, tuned by simulation",
+  "eyebrow": "Game design · Simulation · Agents · 2026",
+  "summary": "A one-on-one hunter versus hunted game for phone and desktop, <span class=\"text-ink\">designed so reading your opponent beats luck.</span>",
+  "links": [
+   {
+    "label": "Play the preview ↗",
+    "href": "https://caedes-row.pages.dev",
+    "external": true
+   },
+   {
+    "label": "Eval pack →",
+    "href": "/work/caedes-row/evals/"
+   }
+  ],
+  "notes": [
+   "Private repo, walkthrough on request"
+  ],
+  "hypothesis": "Simple controls with heavy choices make a mind game people replay.",
+  "evidence": "simulation and greybox playtests. Live players are next.",
+  "measuredTitle": "How I measured it",
+  "measuredLink": {
+   "label": "Full eval pack →",
+   "href": "/work/caedes-row/evals/"
+  },
+  "next": "Final art from my references, online play, then a closed playtest that compares the simulator's predictions with what real players do.",
+  "builtWith": "TypeScript, Three.js, Vite, Colyseus, Supabase with row-level security, Python balance analysis, Blender, Cloudflare Pages and six AI coding agents behind pull request gates",
+  "decisions": [
+   {
+    "label": "Process",
+    "call": "Logged every design call in a numbered decision tree.",
+    "chose": "A numbered tree, each call marked locked, changed or audit fix",
+    "over": "Deciding as we go, or a design doc alone",
+    "why": "A game is hundreds of interacting rules, and written decisions can be checked against each other.",
+    "cost": "Slower in the moment.",
+    "result": "115 decisions logged; one audit caught 18 conflicts before they were built."
+   },
+   {
+    "label": "Quality",
+    "call": "Set numeric pass lines before tuning.",
+    "chose": "Fixed targets checked by a simulator that shares the game’s rules code",
+    "over": "Tuning by feel, or by playtests alone",
+    "why": "Without targets, balance arguments are opinion.",
+    "cost": "A simulator had to exist before the game was fun.",
+    "result": "Run 09: hunter wins 50.7%, every lineage within 1.3 points, every pass line holding."
+   },
+   {
+    "label": "Design",
+    "call": "Dropped a commitment bonus after simulation.",
+    "chose": "Reward commitment with safety only",
+    "over": "A bonus for committing to a move",
+    "why": "In simulation the bonus tipped balance toward the hunted and gave reads no edge.",
+    "cost": "A mechanic I wanted.",
+    "result": "Skill-based play beats random play 73% to 31%."
+   },
+   {
+    "label": "Experience · changed",
+    "call": "Doubled decision time after the first playtest.",
+    "chose": "Twice the time to pick and trace, then a rebalance",
+    "over": "Keeping the original pace",
+    "why": "It’s a reading game, and the first pace left no room to read.",
+    "cost": "One more tuning round.",
+    "result": "Back in band at 51.1% hunter wins."
+   },
+   {
+    "label": "Security",
+    "call": "Moved every score-affecting write to the server.",
+    "chose": "Server-authoritative results, ratings and currency, with separate live and dev databases",
+    "over": "Trusting the game client",
+    "why": "Anything the client can write, a cheater can edit.",
+    "cost": "More server work, and latency to design around.",
+    "result": "Picks lock on the server before either player sees them."
+   }
+  ],
+  "stats": [
+   {
+    "v": "115",
+    "l": "Design decisions logged, each with a status"
+   },
+   {
+    "v": "10,000",
+    "l": "Simulated matches per tuning round"
+   },
+   {
+    "v": "50.7%",
+    "l": "Hunter win rate at run 09, against a 45 to 55% target"
+   }
+  ],
+  "measured": [
+   {
+    "k": "Dataset",
+    "v": "About 10,000 simulated matches per round, from a TypeScript simulator that runs the game’s own rules."
+   },
+   {
+    "k": "Scoring",
+    "v": "Win rate by role, lineage and obstacle layout; comeback rate; the AI difficulty ladder; skill-based against random play."
+   },
+   {
+    "k": "Target",
+    "v": "Each role 45 to 55%, no lineage over 5 points off even, comebacks at 25% or more, each AI level beating the one below 60% of the time. Run 09: all passing."
+   }
+  ],
+  "broke": [
+   {
+    "what": "An audit of the decision tree found 18 conflicts, including a skill that could never trigger.",
+    "fix": "Fixed all 18 and recorded each one as an audit fix.",
+    "now": "New decisions are checked against the tree before they lock."
+   },
+   {
+    "what": "The first greybox playtest felt rushed.",
+    "fix": "Doubled pick and trace time, then rebalanced the starting gap.",
+    "now": "Feel changes go through a simulation run before they merge."
+   },
+   {
+    "what": "The first design let a player’s own client write their currency.",
+    "fix": "Moved currency, ratings and results to server-only writes.",
+    "now": "Database rules block client writes on the live project."
+   }
+  ],
+  "lessons": [
+   {
+    "learned": "Written decisions can be audited; remembered ones can’t.",
+    "now": "I number every call and check it against the rest before building on it."
+   },
+   {
+    "learned": "Balance arguments end when there is a number.",
+    "now": "I set pass lines first and let simulation settle it."
+   },
+   {
+    "learned": "AI coding agents move fast and need fences.",
+    "now": "Branches, tests and my approval, with locked decisions out of reach."
+   }
+  ]
+ },
+ {
+  "slug": "vnnt",
+  "name": "VNNT",
+  "art": "blobs",
+  "sub": "Anonymous venting, private by architecture",
+  "eyebrow": "Privacy · Security · PWA · 2026",
+  "summary": "An anonymous venting app with a shared stream that fades and a narrator that responds to tone, <span class=\"text-ink\">where the browser never touches the database.</span>",
+  "links": [
+   {
+    "label": "vnnt.site ↗",
+    "href": "https://vnnt.site",
+    "external": true
+   }
+  ],
+  "notes": [
+   "Private repo, walkthrough on request"
+  ],
+  "hypothesis": "People write more honestly when anonymity is enforced by architecture, not promised in a policy.",
+  "evidence": "built and deployed. The relaunch will measure it.",
+  "measuredTitle": "Security model",
+  "next": "vnnt.site pointed at the new build, and a relaunch with payments under my own name.",
+  "builtWith": "React, Vite, Supabase server functions and Postgres, Stripe, Resend, web push, an installable PWA and Cloudflare Pages",
+  "decisions": [
+   {
+    "label": "Security",
+    "call": "Routed every read and write through server functions.",
+    "chose": "Server functions as the only path to the database",
+    "over": "Direct database calls from the app",
+    "why": "A leaked key or a curious user can’t reach anyone else’s posts.",
+    "cost": "More server code for every feature."
+   },
+   {
+    "label": "Safety",
+    "call": "Set the launch audience at 18 and over.",
+    "chose": "An adults-only audience",
+    "over": "Open to all ages",
+    "why": "People vent about hard things, and the audience has to fit the content.",
+    "cost": "A smaller audience at launch."
+   },
+   {
+    "label": "Technical · changed",
+    "call": "Rebuilt the app instead of patching it.",
+    "chose": "A clean rebuild with auto-deploy from a private repo",
+    "over": "Untangling the first build",
+    "why": "The first build depended on a design tool’s hosting and settings I couldn’t audit.",
+    "cost": "Weeks of work redone."
+   }
+  ],
+  "stats": [
+   {
+    "v": "0",
+    "l": "Database reads or writes from the browser"
+   },
+   {
+    "v": "18+",
+    "l": "Launch audience"
+   },
+   {
+    "v": "15",
+    "l": "Tone archetypes the narrator responds to"
+   }
+  ],
+  "measured": [
+   {
+    "k": "Data path",
+    "v": "Every read and write goes through a server function. The browser holds no database access."
+   },
+   {
+    "k": "Identity",
+    "v": "No accounts or names. A device identifier keeps someone’s own posts in sync across browsers."
+   },
+   {
+    "k": "Secrets",
+    "v": "Payment and email keys live only in server settings, never in the code or the client."
+   }
+  ],
+  "broke": [
+   {
+    "what": "Payments stayed in test mode after going live.",
+    "fix": "Traced it to stale keys in a database table that was read before the live settings, cleared them and moved secrets to server settings.",
+    "now": "Secrets live in one place only."
+   },
+   {
+    "what": "The first build ran on a design tool’s hosting with settings I couldn’t audit.",
+    "fix": "Rebuilt on my own stack, with every push deploying automatically.",
+    "now": "Anything that touches user data runs on infrastructure I can inspect."
+   }
+  ],
+  "lessons": [
+   {
+    "learned": "Privacy is architecture, not a settings page.",
+    "now": "I decide where data lives and who can reach it before designing a screen."
+   },
+   {
+    "learned": "Sometimes the fastest fix is a fresh start.",
+    "now": "I weigh a rebuild honestly against the cost of patching."
+   }
+  ]
+ }
+]
