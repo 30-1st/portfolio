@@ -50,6 +50,16 @@ const sections = [
 
                   {s.id === "overview" && (
                     <>
+                      <div class="mb-[3.2vh] grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div>
+                          <p class="label mb-2">Problem</p>
+                          <p class="m-0 text-[13px] leading-[1.55]">{p.problem}</p>
+                        </div>
+                        <div>
+                          <p class="label mb-2">Key call</p>
+                          <p class="m-0 text-[13px] leading-[1.55]">{p.keyCall}</p>
+                        </div>
+                      </div>
                       <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
                         {p.stats.map((st: any) => (
                           <div class="border-t border-[var(--line)] pt-4">
@@ -58,7 +68,7 @@ const sections = [
                           </div>
                         ))}
                       </div>
-                      <p class="label mt-[4vh] mb-2.5">Hypothesis</p>
+                      <p class="label mt-[3.2vh] mb-2.5">Hypothesis</p>
                       <p class="display m-0 text-[clamp(16px,2.2vh,20px)] leading-[1.35] font-light tracking-[-0.015em]">{p.hypothesis}</p>
                       <p class="label mt-[3vh] mb-2">My role</p>
                       <p class="m-0 text-[12.5px] leading-[1.6] text-mute">{p.role}</p>

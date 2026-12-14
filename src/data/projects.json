@@ -1,658 +1,668 @@
 [
- {
-  "slug": "raeiphi",
-  "name": "RAEIPHI",
-  "sub": "Occupancy from WiFi signals, no cameras",
-  "eyebrow": "ML · Hardware · SaaS · 2026",
-  "repo": {
-   "label": "ML repo on GitHub ↗",
-   "href": "https://github.com/30-1st/raeiphi-ml"
+  {
+    "slug": "raeiphi",
+    "name": "RAEIPHI",
+    "sub": "Occupancy from WiFi signals, no cameras",
+    "eyebrow": "ML · Hardware · SaaS · 2026",
+    "repo": {
+      "label": "ML repo on GitHub ↗",
+      "href": "https://github.com/30-1st/raeiphi-ml"
+    },
+    "builtWith": "React, Three.js, Supabase, pgvector, PyTorch, scikit-learn, TensorFlow, MLflow, FastAPI, LangChain, Docker, Kubernetes, GitHub Actions and C++17",
+    "hook": "Counts the people in a room from the WiFi signal already there. No cameras, no wearables.",
+    "summary": "Built for hotels that run without front-desk staff, where a camera in a guest room is off the table.",
+    "stats": [
+      {
+        "v": "97.7%",
+        "l": "Accurate headcounts of 0 to 10 people"
+      },
+      {
+        "v": "< 20 ms",
+        "l": "Per headcount, on the device itself"
+      },
+      {
+        "v": "0 cameras",
+        "l": "Headcounts come from the WiFi signal alone, with no cameras or wearables"
+      }
+    ],
+    "hypothesis": "Operators will adopt occupancy data that can't be turned into surveillance.",
+    "built": [
+      "Live headcounts for every room, from 0 to 10 people.",
+      "A 3D live view: each person is a glowing orb moving through the floor plan.",
+      "Alerts and an activity feed for each property.",
+      "Water-leak detection from the same WiFi signal.",
+      "Headcounts computed on the device, so they keep coming if the internet drops.",
+      "One AI agent for sales and support: it answers buyers before they sign up, and for owners it checks room status and manages alerts in chat, citing its sources.",
+      "A hardware simulator with 5 scenarios, so the whole product runs without a device."
+    ],
+    "decisions": [
+      {
+        "call": "WiFi sensing, instead of cameras.",
+        "why": "Guests never feel watched, and owners never hold footage they'd have to protect.",
+        "cost": "A far harder model to build and prove."
+      },
+      {
+        "call": "A hardware simulator, instead of waiting for devices.",
+        "why": "The dashboard, alerts, 3D view and agent were built and tested without a single device, against the exact data a device sends.",
+        "cost": "Time on a tool no customer sees."
+      },
+      {
+        "call": "Staffless hotels, instead of short-term rental hosts.",
+        "why": "Hotel operators told me that with no front desk, a headcount decides when to clean, heat or check a room. The value shows up every day.",
+        "cost": "Fewer buyers and longer sales cycles."
+      },
+      {
+        "call": "Headcounts on the device, instead of in the cloud.",
+        "why": "An answer in under 20 ms, it works offline, and there's no cloud bill per reading.",
+        "cost": "Rewriting the model by hand in C++."
+      },
+      {
+        "call": "One agent for sales and support, instead of a sales bot, a help desk and the hires behind them.",
+        "why": "Buyers and owners get answers in one place at any hour.",
+        "cost": "One agent has to switch cleanly between selling and helping, so it runs in two modes."
+      }
+    ],
+    "evaluation": [
+      {
+        "k": "Test set",
+        "v": "10,000 simulated readings across 52 WiFi channels. The model is scored only on readings it never trained on."
+      },
+      {
+        "k": "Accuracy",
+        "v": "97.7% for the neural net against 95.4% for the best classic model. The 2.3-point gap had to justify the extra cost."
+      },
+      {
+        "k": "Release gate",
+        "v": "The pipeline refuses to ship any model under 95%."
+      },
+      {
+        "k": "On-device engine",
+        "v": "17 of 17 tests pass, under 20 ms per headcount."
+      },
+      {
+        "k": "AI agent",
+        "v": "Pulled the right source on 10 of 10 test questions."
+      },
+      {
+        "k": "Live monitoring",
+        "v": "Every headcount is logged with its confidence and speed, with an alert when confidence drifts."
+      }
+    ],
+    "broke": [
+      {
+        "what": "A simple model explained only a third of the pattern.",
+        "fix": "Moved to the neural net and kept the simple model as the floor it has to beat."
+      },
+      {
+        "what": "The test pipeline had nothing to grade when model files weren't in the repo.",
+        "fix": "Models stored as release files, and the check skips cleanly instead of failing."
+      }
+    ],
+    "lessons": [
+      {
+        "t": "Accuracy is a product decision before it's a model score.",
+        "b": "The first question wasn't which model, it was what a wrong headcount costs: a cleaner walking into an occupied room, or an empty room heated all day. That set the bar at 95%, and because the number is in the pitch, the pipeline enforces it instead of me remembering it."
+      },
+      {
+        "t": "Make the simple model earn its replacement.",
+        "b": "Classic models reached 95.4%. The neural net won by 2.3 points, but it also brought training cost, harder debugging and a hand-written C++ port. Now I ask what the simple version gets first, and whether the gap is worth what it costs."
+      },
+      {
+        "t": "Where the model runs is a user and cost decision.",
+        "b": "Running on the device made answers instant, private and free per reading; the cloud would have been faster to build. Latency, privacy and unit cost are one call, and it belongs in the spec."
+      },
+      {
+        "t": "Mock the dependency, not the product.",
+        "b": "The simulator sent data in the exact shape a real device sends, so every screen was real. When the model or the data isn't ready, I build a stand-in with one clean swap point instead of waiting."
+      }
+    ],
+    "next": "Real nodes in one staffless property, a retrain on what they record, and field accuracy shown next to the simulated score. Then leak detection as an add-on on the same hardware, and the agent running the whole buyer journey from first question to checkout.",
+    "role": "I chose WiFi over cameras, moved the customer to staffless hotels after operator conversations, set the 95% release gate and specced the device simulator; AI coding agents built it under my review.",
+    "problem": "Staffless hotels need to know who's in a room to clean, heat and secure it, and can't put cameras in guest rooms.",
+    "keyCall": "WiFi sensing instead of cameras, so occupancy data can't become surveillance."
   },
-  "builtWith": "React, Three.js, Supabase, pgvector, PyTorch, scikit-learn, TensorFlow, MLflow, FastAPI, LangChain, Docker, Kubernetes, GitHub Actions and C++17",
-  "hook": "Counts the people in a room from the WiFi signal already there. No cameras, no wearables.",
-  "summary": "Built for hotels that run without front-desk staff, where a camera in a guest room is off the table.",
-  "stats": [
-   {
-    "v": "97.7%",
-    "l": "Accurate headcounts of 0 to 10 people"
-   },
-   {
-    "v": "< 20 ms",
-    "l": "Per headcount, on the device itself"
-   },
-   {
-    "v": "2 in 1",
-    "l": "People counting and water-leak detection from the same signal"
-   }
-  ],
-  "hypothesis": "Operators will adopt occupancy data that can't be turned into surveillance.",
-  "built": [
-   "Live headcounts for every room, from 0 to 10 people.",
-   "A 3D live view: each person is a glowing orb moving through the floor plan.",
-   "Alerts and an activity feed for each property.",
-   "Water-leak detection from the same WiFi signal.",
-   "Headcounts computed on the device, so they keep coming if the internet drops.",
-   "One AI agent for sales and support: it answers buyers before they sign up, and for owners it checks room status and manages alerts in chat, citing its sources.",
-   "A hardware simulator with 5 scenarios, so the whole product runs without a device."
-  ],
-  "decisions": [
-   {
-    "call": "WiFi sensing, instead of cameras.",
-    "why": "Guests never feel watched, and owners never hold footage they'd have to protect.",
-    "cost": "A far harder model to build and prove."
-   },
-   {
-    "call": "A hardware simulator, instead of waiting for devices.",
-    "why": "The dashboard, alerts, 3D view and agent were built and tested without a single device, against the exact data a device sends.",
-    "cost": "Time on a tool no customer sees."
-   },
-   {
-    "call": "Staffless hotels, instead of short-term rental hosts.",
-    "why": "Hotel operators told me that with no front desk, a headcount decides when to clean, heat or check a room. The value shows up every day.",
-    "cost": "Fewer buyers and longer sales cycles."
-   },
-   {
-    "call": "Headcounts on the device, instead of in the cloud.",
-    "why": "An answer in under 20 ms, it works offline, and there's no cloud bill per reading.",
-    "cost": "Rewriting the model by hand in C++."
-   },
-   {
-    "call": "One agent for sales and support, instead of a sales bot, a help desk and the hires behind them.",
-    "why": "Buyers and owners get answers in one place at any hour.",
-    "cost": "One agent has to switch cleanly between selling and helping, so it runs in two modes."
-   }
-  ],
-  "evaluation": [
-   {
-    "k": "Test set",
-    "v": "10,000 simulated readings across 52 WiFi channels. The model is scored only on readings it never trained on."
-   },
-   {
-    "k": "Accuracy",
-    "v": "97.7% for the neural net against 95.4% for the best classic model. The 2.3-point gap had to justify the extra cost."
-   },
-   {
-    "k": "Release gate",
-    "v": "The pipeline refuses to ship any model under 95%."
-   },
-   {
-    "k": "On-device engine",
-    "v": "17 of 17 tests pass, under 20 ms per headcount."
-   },
-   {
-    "k": "AI agent",
-    "v": "Pulled the right source on 10 of 10 test questions."
-   },
-   {
-    "k": "Live monitoring",
-    "v": "Every headcount is logged with its confidence and speed, with an alert when confidence drifts."
-   }
-  ],
-  "broke": [
-   {
-    "what": "A simple model explained only a third of the pattern.",
-    "fix": "Moved to the neural net and kept the simple model as the floor it has to beat."
-   },
-   {
-    "what": "The test pipeline had nothing to grade when model files weren't in the repo.",
-    "fix": "Models stored as release files, and the check skips cleanly instead of failing."
-   }
-  ],
-  "lessons": [
-   {
-    "t": "Accuracy is a product decision before it's a model score.",
-    "b": "The first question wasn't which model, it was what a wrong headcount costs: a cleaner walking into an occupied room, or an empty room heated all day. That set the bar at 95%, and because the number is in the pitch, the pipeline enforces it instead of me remembering it."
-   },
-   {
-    "t": "Make the simple model earn its replacement.",
-    "b": "Classic models reached 95.4%. The neural net won by 2.3 points, but it also brought training cost, harder debugging and a hand-written C++ port. Now I ask what the simple version gets first, and whether the gap is worth what it costs."
-   },
-   {
-    "t": "Where the model runs is a user and cost decision.",
-    "b": "Running on the device made answers instant, private and free per reading; the cloud would have been faster to build. Latency, privacy and unit cost are one call, and it belongs in the spec."
-   },
-   {
-    "t": "Mock the dependency, not the product.",
-    "b": "The simulator sent data in the exact shape a real device sends, so every screen was real. When the model or the data isn't ready, I build a stand-in with one clean swap point instead of waiting."
-   }
-  ],
-  "next": "Real nodes in one staffless property, a retrain on what they record, and field accuracy shown next to the simulated score. Then leak detection as an add-on on the same hardware, and the agent running the whole buyer journey from first question to checkout.",
-  "role": "The product calls, specs, decision logs and evals. AI coding agents write most of the code; I direct them through written specs and approve every change."
- },
- {
-  "slug": "backlot",
-  "name": "Backlot",
-  "sub": "A four-agent team for X, human-approved",
-  "eyebrow": "Agents · Platform policy · SaaS · 2026",
-  "repo": {
-   "label": "Private repo, walkthrough on request"
+  {
+    "slug": "backlot",
+    "name": "Backlot",
+    "sub": "A four-agent team for X, human-approved",
+    "eyebrow": "Agents · Platform policy · SaaS · 2026",
+    "repo": {
+      "label": "Private repo, walkthrough on request"
+    },
+    "builtWith": "React 19, TypeScript, Supabase, pg_cron, xAI Grok through the Vercel AI SDK, Zod, the X API, pgvector RAG over X's ranking code, Langfuse and Cloudflare Pages",
+    "hook": "A full social media agency run by four AI agents. They learn a client's voice, plan their week, spot buyers in their DMs, and decide among themselves who answers.",
+    "summary": "The work of a social media agency, as an app. The agents research, plan, write and coach; the client approves every post and posts it themselves.",
+    "stats": [
+      {
+        "v": "16 of 20",
+        "l": "First-campaign posts cleared every check; the other 4 asked instead of inventing a detail"
+      },
+      {
+        "v": "0",
+        "l": "Posts, likes or DMs sent without the client's yes"
+      },
+      {
+        "v": "45 seconds",
+        "l": "From a client's own posts to a voice card in their words"
+      }
+    ],
+    "hypothesis": "Creators will pay for strategy they carry out themselves, if every recommendation sounds like them and is safe for their account.",
+    "built": [
+      "<b>Four agents, one group chat per client.</b> Rein reads the market, Bil plans and writes, Kris handles publicity, Xev coaches sales. A small planning step picks who answers each message, and one teammate may add a point.",
+      "<b>Onboarding in about 45 seconds.</b> Bil reads up to 48 of the client's own posts and writes a voice card and a library of post types for them to approve. The posts are used, then dropped.",
+      "<b>Campaigns in queued steps.</b> Rein's trend brief, Bil's review, the plan, then drafts in batches, each post with Bil's reason for its angle and photo.",
+      "<b>Up next.</b> The client picks a goal and a photo, each photo marked by how well it fits that goal; Bil writes the post and Xev adds tips for closing the sale.",
+      "<b>Rules checked in code on every draft.</b> Length counted exactly the way X counts it, disclosures, hashtags and forbidden claims. Fixable problems get one redraft; anything that must never ship is blocked.",
+      "<b>X's ranking code, searchable.</b> X's open-source algorithm is indexed every day and searchable by meaning, with every answer linked to the exact lines it came from.",
+      "<b>Buyers spotted in the DMs.</b> Clients connect X with read-only access. Xev checks the inbox after each post, more often for bigger accounts and posts taking off, and flags who is ready to buy.",
+      "<b>A public page with an AI host.</b> Crisis words, under-18 visitors and \"are you a real person?\" are handled in code before the AI sees anything.",
+      "<b>Privacy on the phone.</b> Location and device data are stripped from photos and videos before upload, and sales screenshots are blurred on the phone and never stored."
+    ],
+    "decisions": [
+      {
+        "call": "Agents draft and the client approves, instead of the AI writing and posting in the client's voice on its own.",
+        "why": "It can learn their voice, but every post going out is still their choice.",
+        "cost": "Every post waits on a yes."
+      },
+      {
+        "call": "Read-only X access and posting by hand, instead of a tool that posts, likes and DMs for you.",
+        "why": "Backlot can read DMs to spot buyers but can never send, post, like or follow, so connecting an account carries no risk, and X never sees automation.",
+        "cost": "A few minutes of manual work per post."
+      },
+      {
+        "call": "Learn the voice from the client's own posts, instead of an onboarding questionnaire.",
+        "why": "Setup takes about 45 seconds and drafts sound like them from day one.",
+        "cost": "A thin account gives a thin voice, so clients can ask Bil to reread their page any time."
+      },
+      {
+        "call": "Rules enforced in code, instead of trusting the model with them.",
+        "why": "A model can't reliably count characters the way X does or remember every disclosure; code can, on every draft.",
+        "cost": "More code to maintain as platform rules change."
+      },
+      {
+        "call": "One consultant voice in the chat, instead of four agents all replying.",
+        "why": "One clear answer is easier to act on, and every extra reply is a paid call.",
+        "cost": "A routing step before every message."
+      },
+      {
+        "call": "Reshape rule-breaking features, instead of cutting them.",
+        "why": "A full follower export became a read of the client's most active circle, who are likelier to buy, at a fraction of the cost. All 9 conflicting features shipped this way.",
+        "cost": "A smaller pool."
+      },
+      {
+        "call": "Spend caps per call, agent, client and month, instead of one monthly budget.",
+        "why": "Every paid call reserves its cost first and is refused if it would break a cap, so one runaway client or bug can't drain everyone.",
+        "cost": "Every feature ships with a cost estimate."
+      }
+    ],
+    "evaluation": [
+      {
+        "k": "Test cases",
+        "v": "Real chat turns from consenting clients, saved with the context the agents saw. Never invented."
+      },
+      {
+        "k": "Release gate",
+        "v": "When any agent's knowledge changes, every case is replayed and scored; a drop against the last gate is flagged."
+      },
+      {
+        "k": "Judge",
+        "v": "An AI judge scores each output 1 to 5 against that agent's rubric, on top of free rule checks in code."
+      },
+      {
+        "k": "Drift",
+        "v": "Yesterday's real outputs are scored every day, so quality slipping shows up early."
+      },
+      {
+        "k": "First live campaign",
+        "v": "16 of 20 drafts cleared every check; the other 4 were held to ask the client for a missing detail."
+      },
+      {
+        "k": "Cost",
+        "v": "Every paid call metered and traced end to end; $13.06 in October across four agents."
+      }
+    ],
+    "broke": [
+      {
+        "what": "Campaign planning timed out on 4 of 7 runs.",
+        "fix": "Split into queued steps on a faster setting, with time and cost visible per step."
+      },
+      {
+        "what": "A review of a real client chat found the agents repeating themselves, using jargon and offering to help instead of helping.",
+        "fix": "Rebuilt the chat around routing by job, gave each agent the client's posts, offers and DMs before answering, and turned the review into the 8 test cases."
+      },
+      {
+        "what": "9 planned features broke X's rules as written.",
+        "fix": "Reshaped all 9 before the build; every feature now passes a rules check before it's specced."
+      }
+    ],
+    "lessons": [
+      {
+        "t": "In agent products, trust is the feature.",
+        "b": "Clients didn't need the agents to do more; they needed to know nothing happens without them. Read-only access, approvals, and agents that ask instead of guessing did more for adoption than any feature."
+      },
+      {
+        "t": "Models handle language; code handles rules.",
+        "b": "Anything that must be exactly right, like X's character count, a disclosure or a forbidden claim, lives in code. The model writes, and code decides whether it ships."
+      },
+      {
+        "t": "Cost per task is a product decision.",
+        "b": "Caps at four levels, a cheap model for routing and the strong one only where quality shows, and six-hour reuse. Four agents run without a bill that grows with every client."
+      },
+      {
+        "t": "Multiple agents is an architecture, not an experience.",
+        "b": "Users want one consultant. Routing by job and one voice by default made four agents feel like one team."
+      },
+      {
+        "t": "The best evals come from real conversations.",
+        "b": "One honest review of a client chat produced the first test cases. Replaying them on every change, and scoring yesterday's real outputs, catches regressions before clients do."
+      },
+      {
+        "t": "Explain the AI in the user's units.",
+        "b": "Engagement rates and algorithm weights meant nothing to clients; views against their own best post did."
+      }
+    ],
+    "next": "Payments and the first paying clients, then measure which agent moves a client's sales and what each costs per client, and double down on that evidence.",
+    "role": "I defined the product model, wrote the rules the agents can't break and the evals, and set the spend caps; AI coding agents built it under my review.",
+    "problem": "Creators can't afford an agency, and tools that post for them risk their accounts and sound generic.",
+    "keyCall": "Agents draft and the client approves every post, instead of AI posting in the client's voice on its own."
   },
-  "builtWith": "React 19, TypeScript, Supabase, pg_cron, xAI Grok through the Vercel AI SDK, Zod, the X API, pgvector RAG over X's ranking code, Langfuse and Cloudflare Pages",
-  "hook": "A full social media agency run by four AI agents. They learn a client's voice, plan their week, spot buyers in their DMs, and decide among themselves who answers.",
-  "summary": "The work of a social media agency, as an app. The agents research, plan, write and coach; the client approves every post and posts it themselves.",
-  "stats": [
-   {
-    "v": "16 of 20",
-    "l": "First-campaign posts cleared every check; the other 4 asked instead of inventing a detail"
-   },
-   {
-    "v": "0",
-    "l": "Posts, likes or DMs sent without the client's yes"
-   },
-   {
-    "v": "4 agents, 1 voice",
-    "l": "The right agent answers each message; a second joins only with something new"
-   }
-  ],
-  "hypothesis": "Creators will pay for strategy they carry out themselves, if every recommendation sounds like them and is safe for their account.",
-  "built": [
-   "<b>Four agents, one group chat per client.</b> Rein reads the market, Bil plans and writes, Kris handles publicity, Xev coaches sales. A small planning step picks who answers each message, and one teammate may add a point.",
-   "<b>Onboarding in about 45 seconds.</b> Bil reads up to 48 of the client's own posts and writes a voice card and a library of post types for them to approve. The posts are used, then dropped.",
-   "<b>Campaigns in queued steps.</b> Rein's trend brief, Bil's review, the plan, then drafts in batches, each post with Bil's reason for its angle and photo.",
-   "<b>Up next.</b> The client picks a goal and a photo, each photo marked by how well it fits that goal; Bil writes the post and Xev adds tips for closing the sale.",
-   "<b>Rules checked in code on every draft.</b> Length counted exactly the way X counts it, disclosures, hashtags and forbidden claims. Fixable problems get one redraft; anything that must never ship is blocked.",
-   "<b>X's ranking code, searchable.</b> X's open-source algorithm is indexed every day and searchable by meaning, with every answer linked to the exact lines it came from.",
-   "<b>Buyers spotted in the DMs.</b> Clients connect X with read-only access. Xev checks the inbox after each post, more often for bigger accounts and posts taking off, and flags who is ready to buy.",
-   "<b>A public page with an AI host.</b> Crisis words, under-18 visitors and \"are you a real person?\" are handled in code before the AI sees anything.",
-   "<b>Privacy on the phone.</b> Location and device data are stripped from photos and videos before upload, and sales screenshots are blurred on the phone and never stored."
-  ],
-  "decisions": [
-   {
-    "call": "Agents draft and the client approves, instead of the AI writing and posting in the client's voice on its own.",
-    "why": "It can learn their voice, but every post going out is still their choice.",
-    "cost": "Every post waits on a yes."
-   },
-   {
-    "call": "Read-only X access and posting by hand, instead of a tool that posts, likes and DMs for you.",
-    "why": "Backlot can read DMs to spot buyers but can never send, post, like or follow, so connecting an account carries no risk, and X never sees automation.",
-    "cost": "A few minutes of manual work per post."
-   },
-   {
-    "call": "Learn the voice from the client's own posts, instead of an onboarding questionnaire.",
-    "why": "Setup takes about 45 seconds and drafts sound like them from day one.",
-    "cost": "A thin account gives a thin voice, so clients can ask Bil to reread their page any time."
-   },
-   {
-    "call": "Rules enforced in code, instead of trusting the model with them.",
-    "why": "A model can't reliably count characters the way X does or remember every disclosure; code can, on every draft.",
-    "cost": "More code to maintain as platform rules change."
-   },
-   {
-    "call": "One consultant voice in the chat, instead of four agents all replying.",
-    "why": "One clear answer is easier to act on, and every extra reply is a paid call.",
-    "cost": "A routing step before every message."
-   },
-   {
-    "call": "Reshape rule-breaking features, instead of cutting them.",
-    "why": "A full follower export became a read of the client's most active circle, who are likelier to buy, at a fraction of the cost. All 9 conflicting features shipped this way.",
-    "cost": "A smaller pool."
-   },
-   {
-    "call": "Spend caps per call, agent, client and month, instead of one monthly budget.",
-    "why": "Every paid call reserves its cost first and is refused if it would break a cap, so one runaway client or bug can't drain everyone.",
-    "cost": "Every feature ships with a cost estimate."
-   }
-  ],
-  "evaluation": [
-   {
-    "k": "Test cases",
-    "v": "Real chat turns from consenting clients, saved with the context the agents saw. Never invented."
-   },
-   {
-    "k": "Release gate",
-    "v": "When any agent's knowledge changes, every case is replayed and scored; a drop against the last gate is flagged."
-   },
-   {
-    "k": "Judge",
-    "v": "An AI judge scores each output 1 to 5 against that agent's rubric, on top of free rule checks in code."
-   },
-   {
-    "k": "Drift",
-    "v": "Yesterday's real outputs are scored every day, so quality slipping shows up early."
-   },
-   {
-    "k": "First live campaign",
-    "v": "16 of 20 drafts cleared every check; the other 4 were held to ask the client for a missing detail."
-   },
-   {
-    "k": "Cost",
-    "v": "Every paid call metered and traced end to end; $13.06 in October across four agents."
-   }
-  ],
-  "broke": [
-   {
-    "what": "Campaign planning timed out on 4 of 7 runs.",
-    "fix": "Split into queued steps on a faster setting, with time and cost visible per step."
-   },
-   {
-    "what": "A review of a real client chat found the agents repeating themselves, using jargon and offering to help instead of helping.",
-    "fix": "Rebuilt the chat around routing by job, gave each agent the client's posts, offers and DMs before answering, and turned the review into the 8 test cases."
-   },
-   {
-    "what": "9 planned features broke X's rules as written.",
-    "fix": "Reshaped all 9 before the build; every feature now passes a rules check before it's specced."
-   }
-  ],
-  "lessons": [
-   {
-    "t": "In agent products, trust is the feature.",
-    "b": "Clients didn't need the agents to do more; they needed to know nothing happens without them. Read-only access, approvals, and agents that ask instead of guessing did more for adoption than any feature."
-   },
-   {
-    "t": "Models handle language; code handles rules.",
-    "b": "Anything that must be exactly right, like X's character count, a disclosure or a forbidden claim, lives in code. The model writes, and code decides whether it ships."
-   },
-   {
-    "t": "Cost per task is a product decision.",
-    "b": "Caps at four levels, a cheap model for routing and the strong one only where quality shows, and six-hour reuse. Four agents run without a bill that grows with every client."
-   },
-   {
-    "t": "Multiple agents is an architecture, not an experience.",
-    "b": "Users want one consultant. Routing by job and one voice by default made four agents feel like one team."
-   },
-   {
-    "t": "The best evals come from real conversations.",
-    "b": "One honest review of a client chat produced the first test cases. Replaying them on every change, and scoring yesterday's real outputs, catches regressions before clients do."
-   },
-   {
-    "t": "Explain the AI in the user's units.",
-    "b": "Engagement rates and algorithm weights meant nothing to clients; views against their own best post did."
-   }
-  ],
-  "next": "Payments and the first paying clients, then measure which agent moves a client's sales and what each costs per client, and double down on that evidence.",
-  "role": "The product calls, specs, decision logs and evals. AI coding agents write most of the code; I direct them through written specs and approve every change."
- },
- {
-  "slug": "rein",
-  "name": "Rein",
-  "sub": "Trend research that starts with the creators",
-  "eyebrow": "Agentic search · Retrieval · Evals · 2026",
-  "repo": {
-   "label": "Private repo, walkthrough on request"
+  {
+    "slug": "rein",
+    "name": "Rein",
+    "sub": "Trend research that starts with the creators",
+    "eyebrow": "Agentic search · Retrieval · Evals · 2026",
+    "repo": {
+      "label": "Private repo, walkthrough on request"
+    },
+    "builtWith": "TypeScript, Supabase Edge Functions, xAI Grok through the Vercel AI SDK, the X API, the YouTube Data API, X's published ranking weights, Zod, Langfuse and Cloudflare Pages",
+    "hook": "Tells a creator what's rising in their niche, who's driving it, why it works and what to post next, with a source behind every number.",
+    "summary": "A research agent with two jobs: trend briefs built from what's actually spreading on X, and a full market read on where a niche makes its money.",
+    "stats": [
+      {
+        "v": "Tens of thousands",
+        "l": "Likes on the posts it surfaces, up from single digits before the search was rebuilt"
+      },
+      {
+        "v": "95%",
+        "l": "Confidence a topic's growth must clear before Rein calls it rising"
+      },
+      {
+        "v": "0",
+        "l": "Numbers without a source Rein actually read; anything unsourced is dropped before saving"
+      }
+    ],
+    "hypothesis": "The creators behind a trend are a stronger signal than the keywords around it.",
+    "built": [
+      "<b>Trend briefs.</b> What's rising in the last 24 hours, what proved itself this week, what the top posts share, and post ideas built from it.",
+      "<b>Search in the niche's own words.</b> Rein writes the searches the niche would use, finds the creators driving it, then reads their best recent posts, catching viral posts that never use the niche's keywords.",
+      "<b>Posts ranked the way X ranks them.</b> Every post scored with X's published ranking weights, per hour and against the account's own usual.",
+      "<b>Momentum from real counts.</b> X's own post counts measure each topic's growth, and a topic is labeled rising only when it clears a 95% confidence bar. The AI never guesses it.",
+      "<b>Opportunity Meeting.</b> A staged market read: the market, the buyers, the paths to sell, and current platform fees and rules, written as slides and exported as a PDF.",
+      "<b>Every number sourced.</b> Each figure traces to a page or a count Rein actually read in that run; anything else is dropped and the slide is listed as skipped.",
+      "<b>Built into Backlot.</b> Briefs become post ideas in each client's plan, and each client's trends live on their Insights page.",
+      "<b>Read-only by design.</b> Rein has no tool that changes anything, so text planted in a post can't make it act.",
+      "<b>Private by rule.</b> Only people who posted, never likers or repliers; no one followed over time; names cleared after 24 hours."
+    ],
+    "decisions": [
+      {
+        "call": "Search the creators, instead of the keywords.",
+        "why": "In many niches the viral posts never use the niche's keywords, so a keyword search finds noise and a creator search finds what's spreading.",
+        "cost": "Two searches per brief instead of one."
+      },
+      {
+        "call": "Code does the math, instead of the model.",
+        "why": "Rankings, momentum and totals come from real counts, so the AI can't invent a trend; the model only reads and writes.",
+        "cost": "More code to build and maintain."
+      },
+      {
+        "call": "Sourced or dropped, instead of letting the model fill gaps.",
+        "why": "People act on these numbers, and an unsourced figure is worse than a missing one.",
+        "cost": "Some slides come back thinner, and are listed as skipped."
+      },
+      {
+        "call": "Read-only, instead of giving the agent tools that act.",
+        "why": "It reads public posts all day; with nothing it can change, a planted instruction can't hijack it.",
+        "cost": "It can't follow up on its own."
+      },
+      {
+        "call": "At most 3 posts per creator, instead of ranking purely by engagement.",
+        "why": "Users come for the trend, not one account; one creator once filled 9 of 20 slots.",
+        "cost": "Some strong posts get left out."
+      },
+      {
+        "call": "X's own search and official data, instead of the AI's built-in search or scraping.",
+        "why": "In testing, the built-in search silently returned no posts marked sensitive, emptying some niches; official data is complete, stable and allowed.",
+        "cost": "No TikTok or Instagram research."
+      }
+    ],
+    "evaluation": [
+      {
+        "k": "Data",
+        "v": "Live searches in three niches, one of them mainstream, with every post scored."
+      },
+      {
+        "k": "Quality",
+        "v": "What a brief surfaces: single-digit likes before the rebuild, posts with tens of thousands of likes after."
+      },
+      {
+        "k": "Coverage",
+        "v": "Real in-niche creators in every brief, with no account allowed more than 3 posts."
+      },
+      {
+        "k": "Source check",
+        "v": "Every number in a market read is matched in code to a source read in that run before it's saved."
+      },
+      {
+        "k": "Structure",
+        "v": "Every brief is validated against a fixed format before it's saved."
+      },
+      {
+        "k": "Tracing",
+        "v": "Every run recorded step by step, with its time and cost."
+      }
+    ],
+    "broke": [
+      {
+        "what": "The first search returned posts with single-digit likes.",
+        "fix": "Rebuilt it in two steps, creators first, and it now surfaces posts with tens of thousands of likes."
+      },
+      {
+        "what": "The AI's built-in X search returned no posts marked sensitive, so some niches came back nearly empty.",
+        "fix": "Switched to X's own search, and tested every source before trusting it."
+      },
+      {
+        "what": "One account filled 9 of 20 slots in a single brief.",
+        "fix": "At most 2 rising posts and 3 overall per account, enforced in code."
+      }
+    ],
+    "lessons": [
+      {
+        "t": "What the model reads decides what it writes.",
+        "b": "The first brief was well written about the wrong posts. Fixing what went into the model moved quality more than any prompt change could, so now I check the inputs before I tune the outputs."
+      },
+      {
+        "t": "Let code do the counting.",
+        "b": "Models are good at reading and naming patterns, and bad at arithmetic and honest uncertainty. Moving rankings and momentum into code made every number checkable, and made the AI's job smaller and better."
+      },
+      {
+        "t": "An unsourced number is a liability.",
+        "b": "People make decisions from research. \"Sourced or dropped\" made Rein a little less complete and a lot more trusted, and a skipped slide says so instead of hiding it."
+      },
+      {
+        "t": "An agent that reads the open web shouldn't have hands.",
+        "b": "Read-only by design is the simplest defense against instructions planted in content. Capability is a product decision, not a default."
+      },
+      {
+        "t": "Data about third parties needs a rule on day one.",
+        "b": "Rein studies creators who never signed up, so only posters count, no one is followed, and names clear after 24 hours, by design rather than as a later cleanup."
+      }
+    ],
+    "next": "Launch it on its own, measure whether people come back weekly, and score a fixed set of benchmark niches on every change.",
+    "role": "I found the retrieval flaw in a live test, redesigned search around creators and moved the math out of the model; AI coding agents built it under my review.",
+    "problem": "Keyword trend tools surface noise, because in many niches the viral posts never use the niche's keywords.",
+    "keyCall": "Search by the creators behind a trend, instead of the keywords around it."
   },
-  "builtWith": "TypeScript, Supabase Edge Functions, xAI Grok through the Vercel AI SDK, the X API, the YouTube Data API, X's published ranking weights, Zod, Langfuse and Cloudflare Pages",
-  "hook": "Tells a creator what's rising in their niche, who's driving it, why it works and what to post next, with a source behind every number.",
-  "summary": "A research agent with two jobs: trend briefs built from what's actually spreading on X, and a full market read on where a niche makes its money.",
-  "stats": [
-   {
-    "v": "10,000s",
-    "l": "Likes on the posts it now surfaces, up from single digits before the search was rebuilt"
-   },
-   {
-    "v": "95%",
-    "l": "Confidence a topic's growth must clear before Rein calls it rising"
-   },
-   {
-    "v": "0",
-    "l": "Numbers without a source Rein actually read; anything unsourced is dropped before saving"
-   }
-  ],
-  "hypothesis": "The creators behind a trend are a stronger signal than the keywords around it.",
-  "built": [
-   "<b>Trend briefs.</b> What's rising in the last 24 hours, what proved itself this week, what the top posts share, and post ideas built from it.",
-   "<b>Search in the niche's own words.</b> Rein writes the searches the niche would use, finds the creators driving it, then reads their best recent posts, catching viral posts that never use the niche's keywords.",
-   "<b>Posts ranked the way X ranks them.</b> Every post scored with X's published ranking weights, per hour and against the account's own usual.",
-   "<b>Momentum from real counts.</b> X's own post counts measure each topic's growth, and a topic is labeled rising only when it clears a 95% confidence bar. The AI never guesses it.",
-   "<b>Opportunity Meeting.</b> A staged market read: the market, the buyers, the paths to sell, and current platform fees and rules, written as slides and exported as a PDF.",
-   "<b>Every number sourced.</b> Each figure traces to a page or a count Rein actually read in that run; anything else is dropped and the slide is listed as skipped.",
-   "<b>Built into Backlot.</b> Briefs become post ideas in each client's plan, and each client's trends live on their Insights page.",
-   "<b>Read-only by design.</b> Rein has no tool that changes anything, so text planted in a post can't make it act.",
-   "<b>Private by rule.</b> Only people who posted, never likers or repliers; no one followed over time; names cleared after 24 hours."
-  ],
-  "decisions": [
-   {
-    "call": "Search the creators, instead of the keywords.",
-    "why": "In many niches the viral posts never use the niche's keywords, so a keyword search finds noise and a creator search finds what's spreading.",
-    "cost": "Two searches per brief instead of one."
-   },
-   {
-    "call": "Code does the math, instead of the model.",
-    "why": "Rankings, momentum and totals come from real counts, so the AI can't invent a trend; the model only reads and writes.",
-    "cost": "More code to build and maintain."
-   },
-   {
-    "call": "Sourced or dropped, instead of letting the model fill gaps.",
-    "why": "People act on these numbers, and an unsourced figure is worse than a missing one.",
-    "cost": "Some slides come back thinner, and are listed as skipped."
-   },
-   {
-    "call": "Read-only, instead of giving the agent tools that act.",
-    "why": "It reads public posts all day; with nothing it can change, a planted instruction can't hijack it.",
-    "cost": "It can't follow up on its own."
-   },
-   {
-    "call": "At most 3 posts per creator, instead of ranking purely by engagement.",
-    "why": "Users come for the trend, not one account; one creator once filled 9 of 20 slots.",
-    "cost": "Some strong posts get left out."
-   },
-   {
-    "call": "X's own search and official data, instead of the AI's built-in search or scraping.",
-    "why": "In testing, the built-in search silently returned no posts marked sensitive, emptying some niches; official data is complete, stable and allowed.",
-    "cost": "No TikTok or Instagram research."
-   }
-  ],
-  "evaluation": [
-   {
-    "k": "Data",
-    "v": "Live searches in three niches, one of them mainstream, with every post scored."
-   },
-   {
-    "k": "Quality",
-    "v": "What a brief surfaces: single-digit likes before the rebuild, posts with tens of thousands of likes after."
-   },
-   {
-    "k": "Coverage",
-    "v": "Real in-niche creators in every brief, with no account allowed more than 3 posts."
-   },
-   {
-    "k": "Source check",
-    "v": "Every number in a market read is matched in code to a source read in that run before it's saved."
-   },
-   {
-    "k": "Structure",
-    "v": "Every brief is validated against a fixed format before it's saved."
-   },
-   {
-    "k": "Tracing",
-    "v": "Every run recorded step by step, with its time and cost."
-   }
-  ],
-  "broke": [
-   {
-    "what": "The first search returned posts with single-digit likes.",
-    "fix": "Rebuilt it in two steps, creators first, and it now surfaces posts with tens of thousands of likes."
-   },
-   {
-    "what": "The AI's built-in X search returned no posts marked sensitive, so some niches came back nearly empty.",
-    "fix": "Switched to X's own search, and tested every source before trusting it."
-   },
-   {
-    "what": "One account filled 9 of 20 slots in a single brief.",
-    "fix": "At most 2 rising posts and 3 overall per account, enforced in code."
-   }
-  ],
-  "lessons": [
-   {
-    "t": "What the model reads decides what it writes.",
-    "b": "The first brief was well written about the wrong posts. Fixing what went into the model moved quality more than any prompt change could, so now I check the inputs before I tune the outputs."
-   },
-   {
-    "t": "Let code do the counting.",
-    "b": "Models are good at reading and naming patterns, and bad at arithmetic and honest uncertainty. Moving rankings and momentum into code made every number checkable, and made the AI's job smaller and better."
-   },
-   {
-    "t": "An unsourced number is a liability.",
-    "b": "People make decisions from research. \"Sourced or dropped\" made Rein a little less complete and a lot more trusted, and a skipped slide says so instead of hiding it."
-   },
-   {
-    "t": "An agent that reads the open web shouldn't have hands.",
-    "b": "Read-only by design is the simplest defense against instructions planted in content. Capability is a product decision, not a default."
-   },
-   {
-    "t": "Data about third parties needs a rule on day one.",
-    "b": "Rein studies creators who never signed up, so only posters count, no one is followed, and names clear after 24 hours, by design rather than as a later cleanup."
-   }
-  ],
-  "next": "Launch it on its own, measure whether people come back weekly, and score a fixed set of benchmark niches on every change.",
-  "role": "The product calls, specs, decision logs and evals. AI coding agents write most of the code; I direct them through written specs and approve every change."
- },
- {
-  "slug": "caedes-row",
-  "name": "Caedes Row",
-  "sub": "A one-on-one mind game, tuned by simulation",
-  "eyebrow": "Game design · Simulation · Agents · 2026",
-  "repo": {
-   "label": "GitHub ↗",
-   "href": "https://github.com/30-1st/caedes-row"
+  {
+    "slug": "caedes-row",
+    "name": "Caedes Row",
+    "sub": "A one-on-one mind game, tuned by simulation",
+    "eyebrow": "Game design · Simulation · Agents · 2026",
+    "repo": {
+      "label": "GitHub ↗",
+      "href": "https://github.com/30-1st/caedes-row"
+    },
+    "builtWith": "TypeScript, Three.js, Vite, Colyseus, Supabase with row-level security, Python balance analysis, Blender, Cloudflare Pages and six AI coding agents behind pull request gates",
+    "hook": "Balanced by 10,000 simulated matches before a single person played it.",
+    "summary": "A one-on-one hunter versus hunted game for phone and desktop, where reading your opponent beats luck.",
+    "stats": [
+      {
+        "v": "10,000",
+        "l": "Simulated matches behind every balance change"
+      },
+      {
+        "v": "51%",
+        "l": "Hunter win rate; anything from 45 to 55 counts as fair"
+      },
+      {
+        "v": "73% vs 31%",
+        "l": "How often skilled play beats random play, so reading matters"
+      }
+    ],
+    "hypothesis": "Simple controls with heavy choices make a mind game people replay.",
+    "built": [
+      "<b>Practice mode on phone and desktop.</b> Pick a lineage, a class and an AI level, then play a full best-of-5 ritual.",
+      "<b>A chase built on reads.</b> Fixed roles, a straight-line chase and hearts; every strike is a timed pick that lands as a hit, a dodge or a whiff.",
+      "<b>The Angle Wheel.</b> As each window opens, both players show a lean. Read it, or switch late to feint and risk running out the 2-second clock.",
+      "<b>Read cues.</b> After every strike, a short line says whether you won or lost that exchange on a read.",
+      "<b>8 classes across 4 lineages and 32 skills.</b> Each player brings one active and one passive skill.",
+      "<b>A Customization Corner.</b> Try any look on a lit, turning plinth.",
+      "<b>Low-poly 3D, built to run smoothly on a phone.</b>",
+      "<b>One rules engine for everything.</b> The game, the simulator and the AI run the same pure, deterministic rules, and the device decides nothing that counts."
+    ],
+    "decisions": [
+      {
+        "call": "Balance by simulation, instead of by playtest feel.",
+        "why": "Thousands of matches cost nothing and run in minutes, where playtesters for every change would take weeks; players meet a game that's already fair.",
+        "cost": "A simulator had to exist before the game was fun."
+      },
+      {
+        "call": "Show players why they won, instead of leaving it to feel like luck.",
+        "why": "Playtesters couldn't tell a good read from a lucky one, so a read cue after every strike makes outplaying someone feel like outplaying them.",
+        "cost": "One more thing on screen in a fast moment."
+      },
+      {
+        "call": "Cut a bonus I wanted, instead of keeping it.",
+        "why": "It tipped matches toward the hunted and made reading pointless, the one thing players come for.",
+        "cost": "A mechanic I liked."
+      },
+      {
+        "call": "Double the decision time, instead of keeping the fast pace.",
+        "why": "It's a reading game, and the first pace left players no time to read.",
+        "cost": "One more tuning round."
+      },
+      {
+        "call": "Skills as data, instead of code.",
+        "why": "Every skill's numbers live in one data file, so tuning a skill never touches the engine and can't break it.",
+        "cost": "Every new kind of effect needs engine support first."
+      },
+      {
+        "call": "The device decides nothing that counts, instead of trusting the player's device.",
+        "why": "Players trust a ranking only if nobody can edit it; practice earns no currency, and only the server touches a real wallet.",
+        "cost": "More server work and latency to design around."
+      }
+    ],
+    "evaluation": [
+      {
+        "k": "Simulator",
+        "v": "Runs the game's own rules with bots that play randomly, in patterns, by conditioning their opponent, or by exploiting it: about 10,000 matches a run, 30,000 to compare skills."
+      },
+      {
+        "k": "Analysis",
+        "v": "Python reports every pass line with a 95% range, breaks results down by weapon and lineage, and predicts the hunter's chance to win a round."
+      },
+      {
+        "k": "Pass lines, set before tuning",
+        "v": "Each role wins 45 to 55%, no lineage more than 5 points off even, no setup gives either role over a 5% edge, the round-one loser still wins 25% or more, and each AI level beats the one below 60% or more."
+      },
+      {
+        "k": "Latest run",
+        "v": "Hunter wins 51.2%, lineages within 2.3 points, comebacks at 30.5%, AI levels 87% and 69%. All lines hold across runs 4 to 10."
+      },
+      {
+        "k": "Skill check",
+        "v": "Skilled play beats random play 73% to 31%."
+      },
+      {
+        "k": "Journal",
+        "v": "Every run's prediction is written with a range before it starts, then each miss is explained."
+      }
+    ],
+    "broke": [
+      {
+        "what": "An audit of the decision log found 18 conflicts, including a skill that could never trigger.",
+        "fix": "All 18 resolved, and new decisions are checked against the log before they lock."
+      },
+      {
+        "what": "The first playtest felt rushed.",
+        "fix": "Doubled pick and trace time, rebalanced the starting gap, and re-ran the simulation."
+      },
+      {
+        "what": "The first design let a player's device write its own currency.",
+        "fix": "Currency, ratings and results moved to server-only writes."
+      }
+    ],
+    "lessons": [
+      {
+        "t": "Decide what good looks like before you build.",
+        "b": "Pass lines are evals for a game. Setting them first ended opinion arguments and turned every change into a test, the same discipline as setting an AI eval bar before seeing the result."
+      },
+      {
+        "t": "Automated evals don't catch everything.",
+        "b": "Thousands of simulated matches proved the game was fair; the first short human playtest found it felt rushed and that wins felt like luck, which no bot could feel. I pair automated evals with small human tests."
+      },
+      {
+        "t": "Write the prediction down first.",
+        "b": "Every run starts with its expected results and ranges in writing. A miss then teaches me something, instead of getting explained away."
+      },
+      {
+        "t": "Running AI coding agents is product management.",
+        "b": "Six agents moved fast once each owned one part, worked from written decisions, and needed tests and my approval to merge. Clear scope and gates beat adding more agents."
+      },
+      {
+        "t": "A decision log is cheaper than rework.",
+        "b": "Numbered decisions let one audit catch 18 conflicts on paper, before any of them became code."
+      }
+    ],
+    "next": "A closed playtest that compares the simulator's predictions with real players, then online play, with the rematch rate as the first sign people replay.",
+    "role": "I wrote the design doc and every locked decision, set the balance pass lines and read the simulation results; AI coding agents built it under my review.",
+    "problem": "Mind games feel like luck when players can't tell a good read from a lucky one.",
+    "keyCall": "Balance every rule by simulation, and show players why they won."
   },
-  "builtWith": "TypeScript, Three.js, Vite, Colyseus, Supabase with row-level security, Python balance analysis, Blender, Cloudflare Pages and six AI coding agents behind pull request gates",
-  "hook": "Balanced by 10,000 simulated matches before a single person played it.",
-  "summary": "A one-on-one hunter versus hunted game for phone and desktop, where reading your opponent beats luck.",
-  "stats": [
-   {
-    "v": "10,000",
-    "l": "Simulated matches behind every balance change"
-   },
-   {
-    "v": "51%",
-    "l": "Hunter win rate; anything from 45 to 55 counts as fair"
-   },
-   {
-    "v": "73% vs 31%",
-    "l": "How often skilled play beats random play, so reading matters"
-   }
-  ],
-  "hypothesis": "Simple controls with heavy choices make a mind game people replay.",
-  "built": [
-   "<b>Practice mode on phone and desktop.</b> Pick a lineage, a class and an AI level, then play a full best-of-5 ritual.",
-   "<b>A chase built on reads.</b> Fixed roles, a straight-line chase and hearts; every strike is a timed pick that lands as a hit, a dodge or a whiff.",
-   "<b>The Angle Wheel.</b> As each window opens, both players show a lean. Read it, or switch late to feint and risk running out the 2-second clock.",
-   "<b>Read cues.</b> After every strike, a short line says whether you won or lost that exchange on a read.",
-   "<b>8 classes across 4 lineages and 32 skills.</b> Each player brings one active and one passive skill.",
-   "<b>A Customization Corner.</b> Try any look on a lit, turning plinth.",
-   "<b>Low-poly 3D, built to run smoothly on a phone.</b>",
-   "<b>One rules engine for everything.</b> The game, the simulator and the AI run the same pure, deterministic rules, and the device decides nothing that counts."
-  ],
-  "decisions": [
-   {
-    "call": "Balance by simulation, instead of by playtest feel.",
-    "why": "Thousands of matches cost nothing and run in minutes, where playtesters for every change would take weeks; players meet a game that's already fair.",
-    "cost": "A simulator had to exist before the game was fun."
-   },
-   {
-    "call": "Show players why they won, instead of leaving it to feel like luck.",
-    "why": "Playtesters couldn't tell a good read from a lucky one, so a read cue after every strike makes outplaying someone feel like outplaying them.",
-    "cost": "One more thing on screen in a fast moment."
-   },
-   {
-    "call": "Cut a bonus I wanted, instead of keeping it.",
-    "why": "It tipped matches toward the hunted and made reading pointless, the one thing players come for.",
-    "cost": "A mechanic I liked."
-   },
-   {
-    "call": "Double the decision time, instead of keeping the fast pace.",
-    "why": "It's a reading game, and the first pace left players no time to read.",
-    "cost": "One more tuning round."
-   },
-   {
-    "call": "Skills as data, instead of code.",
-    "why": "Every skill's numbers live in one data file, so tuning a skill never touches the engine and can't break it.",
-    "cost": "Every new kind of effect needs engine support first."
-   },
-   {
-    "call": "The device decides nothing that counts, instead of trusting the player's device.",
-    "why": "Players trust a ranking only if nobody can edit it; practice earns no currency, and only the server touches a real wallet.",
-    "cost": "More server work and latency to design around."
-   }
-  ],
-  "evaluation": [
-   {
-    "k": "Simulator",
-    "v": "Runs the game's own rules with bots that play randomly, in patterns, by conditioning their opponent, or by exploiting it: about 10,000 matches a run, 30,000 to compare skills."
-   },
-   {
-    "k": "Analysis",
-    "v": "Python reports every pass line with a 95% range, breaks results down by weapon and lineage, and predicts the hunter's chance to win a round."
-   },
-   {
-    "k": "Pass lines, set before tuning",
-    "v": "Each role wins 45 to 55%, no lineage more than 5 points off even, no setup gives either role over a 5% edge, the round-one loser still wins 25% or more, and each AI level beats the one below 60% or more."
-   },
-   {
-    "k": "Latest run",
-    "v": "Hunter wins 51.2%, lineages within 2.3 points, comebacks at 30.5%, AI levels 87% and 69%. All lines hold across runs 4 to 10."
-   },
-   {
-    "k": "Skill check",
-    "v": "Skilled play beats random play 73% to 31%."
-   },
-   {
-    "k": "Journal",
-    "v": "Every run's prediction is written with a range before it starts, then each miss is explained."
-   }
-  ],
-  "broke": [
-   {
-    "what": "An audit of the decision log found 18 conflicts, including a skill that could never trigger.",
-    "fix": "All 18 resolved, and new decisions are checked against the log before they lock."
-   },
-   {
-    "what": "The first playtest felt rushed.",
-    "fix": "Doubled pick and trace time, rebalanced the starting gap, and re-ran the simulation."
-   },
-   {
-    "what": "The first design let a player's device write its own currency.",
-    "fix": "Currency, ratings and results moved to server-only writes."
-   }
-  ],
-  "lessons": [
-   {
-    "t": "Decide what good looks like before you build.",
-    "b": "Pass lines are evals for a game. Setting them first ended opinion arguments and turned every change into a test, the same discipline as setting an AI eval bar before seeing the result."
-   },
-   {
-    "t": "Automated evals don't catch everything.",
-    "b": "Thousands of simulated matches proved the game was fair; the first short human playtest found it felt rushed and that wins felt like luck, which no bot could feel. I pair automated evals with small human tests."
-   },
-   {
-    "t": "Write the prediction down first.",
-    "b": "Every run starts with its expected results and ranges in writing. A miss then teaches me something, instead of getting explained away."
-   },
-   {
-    "t": "Running AI coding agents is product management.",
-    "b": "Six agents moved fast once each owned one part, worked from written decisions, and needed tests and my approval to merge. Clear scope and gates beat adding more agents."
-   },
-   {
-    "t": "A decision log is cheaper than rework.",
-    "b": "Numbered decisions let one audit catch 18 conflicts on paper, before any of them became code."
-   }
-  ],
-  "next": "A closed playtest that compares the simulator's predictions with real players, then online play, with the rematch rate as the first sign people replay.",
-  "role": "The product calls, specs, decision logs and evals. AI coding agents write most of the code; I direct them through written specs and approve every change."
- },
- {
-  "slug": "vnnt",
-  "name": "VNNT",
-  "sub": "Anonymous venting, private by architecture",
-  "eyebrow": "Privacy · Security · PWA · 2026",
-  "repo": {
-   "label": "Private repo, walkthrough on request"
-  },
-  "builtWith": "React, Vite, Supabase server functions and Postgres, Stripe, Resend, web push, an installable PWA and Cloudflare Pages",
-  "hook": "Write what you can't say out loud. A narrator learns how you vent, and the stream forgets after seven days.",
-  "summary": "An anonymous venting app for adults, private by architecture: the browser never touches the database.",
-  "stats": [
-   {
-    "v": "0",
-    "l": "Database reads or writes from the browser"
-   },
-   {
-    "v": "15",
-    "l": "Venting patterns the narrator learns from your history"
-   },
-   {
-    "v": "7 days",
-    "l": "How long a shared vent lives on the stream"
-   }
-  ],
-  "hypothesis": "People write more honestly when anonymity is built into the architecture, not promised in a policy.",
-  "built": [
-   "<b>Vent, then release.</b> Keep it as a private memory, share it to the stream, or both.",
-   "<b>A narrator that learns how you vent.</b> 15 patterns, from the Circler to the Apologizer, profiled from your history, with a line before and after each vent.",
-   "<b>A shared stream that forgets.</b> Shared vents last seven days, ranked by how long people stay on each one, with comments.",
-   "<b>Memories.</b> Your own vents, private to your device.",
-   "<b>A crisis check on the phone.</b> If a vent suggests self-harm, the release screen offers support resources. Nothing is sent or stored because of it.",
-   "<b>No sign-up.</b> Each device gets a private key, and the server keeps only a hash of it.",
-   "<b>Vent credits that never expire,</b> with balances that change only on the server.",
-   "<b>An installable app for adults,</b> with local reminders."
-  ],
-  "decisions": [
-   {
-    "call": "No accounts, instead of email sign-up.",
-    "why": "No friction for someone who needs to vent now, and nothing that ties a vent to a name.",
-    "cost": "No email to bring people back."
-   },
-   {
-    "call": "Pattern detection by rules, instead of an AI call per vent.",
-    "why": "It's instant and free, and it behaves the same way every time with someone in a fragile moment.",
-    "cost": "Less nuance than a language model."
-   },
-   {
-    "call": "A crisis check on the device, instead of on a server.",
-    "why": "Someone in crisis sees support right away, and nothing about that moment leaves their phone.",
-    "cost": "A fixed list of phrases can miss some wording."
-   },
-   {
-    "call": "Rank by time spent, instead of likes.",
-    "why": "Venting shouldn't be a popularity contest; what people actually stop to read rises.",
-    "cost": "Harder to explain than a like count."
-   },
-   {
-    "call": "One server function for every read and write, instead of the app talking to the database.",
-    "why": "The public key can't touch a single table, so a leaked key or a curious user can't reach anyone else's vents.",
-    "cost": "More server code for every feature."
-   },
-   {
-    "call": "Rebuild, instead of patching the first version.",
-    "why": "The first build ran on hosting I couldn't inspect, and people's private writing deserves infrastructure I control.",
-    "cost": "Weeks of work redone."
-   }
-  ],
-  "evaluation": [
-   {
-    "k": "Users",
-    "v": "6 early testers and about 60 people on the waitlist shaped the core loop and onboarding."
-   },
-   {
-    "k": "Data path",
-    "v": "The public key has no table access at all; every request goes through one server function and is checked there."
-   },
-   {
-    "k": "Identity",
-    "v": "No accounts or names. The server stores only a hash of each device's key."
-   },
-   {
-    "k": "Balances",
-    "v": "Spending, codes, referrals and purchases run as database functions the browser can't call."
-   },
-   {
-    "k": "Secrets",
-    "v": "Payment and email keys live only in server settings, never in the code or the app."
-   }
-  ],
-  "broke": [
-   {
-    "what": "Payments stayed in test mode after going live.",
-    "fix": "Traced it to stale keys in a table read before the live settings, cleared them, and moved every secret to one place."
-   },
-   {
-    "what": "The first build ran on hosting I couldn't inspect.",
-    "fix": "Rebuilt on my own stack, deployed automatically on every push."
-   }
-  ],
-  "lessons": [
-   {
-    "t": "Privacy is a feature people feel.",
-    "b": "No sign-up is the onboarding: the fastest path to a first vent is also the most private one."
-   },
-   {
-    "t": "Safety belongs in the core flow, not the roadmap.",
-    "b": "In a product built for hard feelings, the crisis check shipped with the first release and runs on the phone, so the most important moment never depends on a server."
-   },
-   {
-    "t": "Not every AI feature needs a model call.",
-    "b": "Rules-based pattern detection costs nothing per vent and behaves predictably. I match the tool to the risk and the unit cost, not to the trend."
-   },
-   {
-    "t": "Decide where data lives before you design a screen.",
-    "b": "Routing everything through one server function shaped every feature after it; adding it later would have meant a rebuild."
-   },
-   {
-    "t": "A dependency you can't inspect is a product risk.",
-    "b": "The first host hid the settings that broke payments. Weighing a rebuild against endless patching is a product call, not just an engineering one."
-   }
-  ],
-  "next": "Relaunch on vnnt.site under my own name, measure whether people come back to vent again, and test whether the narrator's read of someone's pattern matches how they see themselves.",
-  "role": "The product calls, specs, decision logs and evals. AI coding agents write most of the code; I direct them through written specs and approve every change."
- }
+  {
+    "slug": "vnnt",
+    "name": "VNNT",
+    "sub": "Anonymous venting, private by architecture",
+    "eyebrow": "Privacy · Security · PWA · 2026",
+    "repo": {
+      "label": "Private repo, walkthrough on request"
+    },
+    "builtWith": "React, Vite, Supabase server functions and Postgres, Stripe, Resend, web push, an installable PWA and Cloudflare Pages",
+    "hook": "Write what you can't say out loud. A narrator learns how you vent, and the stream forgets after seven days.",
+    "summary": "An anonymous venting app for adults, private by architecture: the browser never touches the database.",
+    "stats": [
+      {
+        "v": "0",
+        "l": "Database reads or writes from the browser"
+      },
+      {
+        "v": "15",
+        "l": "Venting patterns the narrator learns from your history"
+      },
+      {
+        "v": "60 + 6",
+        "l": "People on the waitlist and early testers who shaped the core loop"
+      }
+    ],
+    "hypothesis": "People write more honestly when anonymity is built into the architecture, not promised in a policy.",
+    "built": [
+      "<b>Vent, then release.</b> Keep it as a private memory, share it to the stream, or both.",
+      "<b>A narrator that learns how you vent.</b> 15 patterns, from the Circler to the Apologizer, profiled from your history, with a line before and after each vent.",
+      "<b>A shared stream that forgets.</b> Shared vents last seven days, ranked by how long people stay on each one, with comments.",
+      "<b>Memories.</b> Your own vents, private to your device.",
+      "<b>A crisis check on the phone.</b> If a vent suggests self-harm, the release screen offers support resources. Nothing is sent or stored because of it.",
+      "<b>No sign-up.</b> Each device gets a private key, and the server keeps only a hash of it.",
+      "<b>Vent credits that never expire,</b> with balances that change only on the server.",
+      "<b>An installable app for adults,</b> with local reminders."
+    ],
+    "decisions": [
+      {
+        "call": "No accounts, instead of email sign-up.",
+        "why": "No friction for someone who needs to vent now, and nothing that ties a vent to a name.",
+        "cost": "No email to bring people back."
+      },
+      {
+        "call": "Pattern detection by rules, instead of an AI call per vent.",
+        "why": "It's instant and free, and it behaves the same way every time with someone in a fragile moment.",
+        "cost": "Less nuance than a language model."
+      },
+      {
+        "call": "A crisis check on the device, instead of on a server.",
+        "why": "Someone in crisis sees support right away, and nothing about that moment leaves their phone.",
+        "cost": "A fixed list of phrases can miss some wording."
+      },
+      {
+        "call": "Rank by time spent, instead of likes.",
+        "why": "Venting shouldn't be a popularity contest; what people actually stop to read rises.",
+        "cost": "Harder to explain than a like count."
+      },
+      {
+        "call": "One server function for every read and write, instead of the app talking to the database.",
+        "why": "The public key can't touch a single table, so a leaked key or a curious user can't reach anyone else's vents.",
+        "cost": "More server code for every feature."
+      },
+      {
+        "call": "Rebuild, instead of patching the first version.",
+        "why": "The first build ran on hosting I couldn't inspect, and people's private writing deserves infrastructure I control.",
+        "cost": "Weeks of work redone."
+      }
+    ],
+    "evaluation": [
+      {
+        "k": "Users",
+        "v": "6 early testers and about 60 people on the waitlist shaped the core loop and onboarding."
+      },
+      {
+        "k": "Data path",
+        "v": "The public key has no table access at all; every request goes through one server function and is checked there."
+      },
+      {
+        "k": "Identity",
+        "v": "No accounts or names. The server stores only a hash of each device's key."
+      },
+      {
+        "k": "Balances",
+        "v": "Spending, codes, referrals and purchases run as database functions the browser can't call."
+      },
+      {
+        "k": "Secrets",
+        "v": "Payment and email keys live only in server settings, never in the code or the app."
+      }
+    ],
+    "broke": [
+      {
+        "what": "Payments stayed in test mode after going live.",
+        "fix": "Traced it to stale keys in a table read before the live settings, cleared them, and moved every secret to one place."
+      },
+      {
+        "what": "The first build ran on hosting I couldn't inspect.",
+        "fix": "Rebuilt on my own stack, deployed automatically on every push."
+      }
+    ],
+    "lessons": [
+      {
+        "t": "Privacy is a feature people feel.",
+        "b": "No sign-up is the onboarding: the fastest path to a first vent is also the most private one."
+      },
+      {
+        "t": "Safety belongs in the core flow, not the roadmap.",
+        "b": "In a product built for hard feelings, the crisis check shipped with the first release and runs on the phone, so the most important moment never depends on a server."
+      },
+      {
+        "t": "Not every AI feature needs a model call.",
+        "b": "Rules-based pattern detection costs nothing per vent and behaves predictably. I match the tool to the risk and the unit cost, not to the trend."
+      },
+      {
+        "t": "Decide where data lives before you design a screen.",
+        "b": "Routing everything through one server function shaped every feature after it; adding it later would have meant a rebuild."
+      },
+      {
+        "t": "A dependency you can't inspect is a product risk.",
+        "b": "The first host hid the settings that broke payments. Weighing a rebuild against endless patching is a product call, not just an engineering one."
+      }
+    ],
+    "next": "Relaunch on vnnt.site under my own name, measure whether people come back to vent again, and test whether the narrator's read of someone's pattern matches how they see themselves.",
+    "role": "I set the privacy architecture, shaped the core loop with early testers and designed the narrator; AI coding agents built it under my review.",
+    "problem": "People need somewhere to say hard things that's never tied to their name.",
+    "keyCall": "No accounts at all, instead of anonymity promised in a privacy policy."
+  }
 ]
