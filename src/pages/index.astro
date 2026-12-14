@@ -12,7 +12,7 @@ const stack = "PyTorch · scikit-learn · TensorFlow · LangChain · pgvector ·
       <div class="glass relative rounded-3xl px-[38px] py-[2.3vh] text-center max-[899px]:px-6 max-[899px]:py-5">
         <p class="eyebrow m-0">New York City metro · Remote</p>
         <h1 class="display mt-[1.1vh] mb-0 text-[clamp(20px,2.8vh,26px)] leading-[1.12] font-light tracking-[-0.03em]">Product thinking with<br /><b class="font-semibold">an engineer's hands.</b></h1>
-        <p class="mt-[1.1vh] mb-0 text-[11.5px] text-mute">I build AI products and make the calls that decide what ships.</p>
+        <p class="mt-[1.1vh] mb-0 text-[12.5px] text-mute">I build AI products and make the calls that decide what ships.</p>
       </div>
     </section>
 
@@ -20,15 +20,14 @@ const stack = "PyTorch · scikit-learn · TensorFlow · LangChain · pgvector ·
     <div class="list mb-auto flex flex-col items-center pb-[3vh]">
       {projects.map((p) => (
         <a class="row" href={`/work/${p.slug}/`}>
-          <video class="prev" src={`/media/${p.slug}.mp4`} poster={`/media/${p.slug}.jpg`} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
           <span class="nm display text-[clamp(14px,1.9vh,17px)] font-[450] tracking-[-0.01em]">{p.name}</span>
-          <span class="sub text-[10.5px] text-mute">{p.sub}</span>
+          <span class="sub text-[11.5px] text-mute">{p.sub}</span>
         </a>
       ))}
     </div>
 
     <footer class="flex-none pb-[2.2vh] text-center">
-      <p class="m-0 text-[10px] tracking-[0.02em] text-dim min-[900px]:whitespace-nowrap">{stack}</p>
+      <p class="m-0 text-[11px] tracking-[0.02em] text-mute min-[900px]:whitespace-nowrap">{stack}</p>
     </footer>
   </div>
 </Layout>

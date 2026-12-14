@@ -9,18 +9,16 @@ const { i } = Astro.props;
 const p = projects[i] as any;
 const prev = projects[(i - 1 + projects.length) % projects.length];
 const next = projects[(i + 1) % projects.length];
-const plain = (s: string) => s.replace(/<[^>]+>/g, "");
 const sections = [
   { id: "overview", t: "Overview" },
+  { id: "built", t: "What's built" },
   { id: "decisions", t: "Key decisions" },
-  { id: "measured", t: p.measuredTitle },
+  { id: "evaluation", t: "Evaluation" },
   { id: "broke", t: "When it broke" },
   { id: "learned", t: "What I learned" },
-  { id: "next", t: "What's next" },
 ];
-const summary = p.summary.replace(/class="text-ink"/g, 'class="text-ink font-medium"');
 ---
-<Layout title={`${p.name} · Kymarli Fisher`} description={plain(p.summary)}>
+<Layout title={`${p.name} · Kymarli Fisher`} description={p.hook}>
   <div class="screen px-4 sm:px-12">
     <div class="case min-h-0 flex-1 [--rail-w:min(340px,30vw)]">
       <i class="orb right-[4%] top-[2%] aspect-square w-[clamp(70px,11vh,104px)] max-[899px]:hidden" aria-hidden="true"></i>
@@ -29,7 +27,8 @@ const summary = p.summary.replace(/class="text-ink"/g, 'class="text-ink font-med
         <div class="pt-[4vh]">
           <p class="eyebrow mb-[1.4vh]">{p.eyebrow}</p>
           <h1 class="display m-0 text-[clamp(30px,4.6vh,42px)] leading-none font-light tracking-[-0.04em]">{p.name}</h1>
-          <p class="mt-[1.6vh] mb-0 text-[12.5px] leading-[1.6] text-mute" set:html={summary} />
+          <p class="mt-[1.6vh] mb-0 text-[13.5px] leading-[1.5] font-medium">{p.hook}</p>
+          <p class="mt-[1vh] mb-0 text-[12.5px] leading-[1.6] text-mute">{p.summary}</p>
           <p class="mt-[1.6vh] mb-0 text-[11.5px]">
             {p.repo.href
               ? <a class="ln" href={p.repo.href} target="_blank" rel="noopener">{p.repo.label}</a>
@@ -61,51 +60,42 @@ const summary = p.summary.replace(/class="text-ink"/g, 'class="text-ink font-med
                       </div>
                       <p class="label mt-[4vh] mb-2.5">Hypothesis</p>
                       <p class="display m-0 text-[clamp(16px,2.2vh,20px)] leading-[1.35] font-light tracking-[-0.015em]">{p.hypothesis}</p>
-                      <p class="mt-3 mb-0 text-[12px] text-mute"><span class="font-medium text-ink">Evidence so far:</span> {p.evidence}</p>
+                      <p class="label mt-[3vh] mb-2">My role</p>
+                      <p class="m-0 text-[12.5px] leading-[1.6] text-mute">{p.role}</p>
                     </>
                   )}
 
+                  {s.id === "built" && (
+                    <ul class="m-0 flex list-none flex-col gap-[1.3vh] p-0">
+                      {p.built.map((t: string) => (
+                        <li class="flex gap-3 text-[12.5px] leading-[1.55]"><span class="mt-[7px] h-1 w-1 flex-none rounded-full bg-ink/40"></span><span class="[&_b]:font-medium [&_b]:text-ink text-mute" set:html={t} /></li>
+                      ))}
+                    </ul>
+                  )}
+
                   {s.id === "decisions" && (
-                    <ol class="m-0 flex list-none flex-col gap-[2vh] p-0">
+                    <ol class="m-0 flex list-none flex-col gap-[1.7vh] p-0">
                       {p.decisions.map((d: any, k: number) => (
-                        <li class="flex gap-4 border-t border-[var(--line)] pt-[1.8vh] first:border-0 first:pt-0">
+                        <li class="flex gap-4 border-t border-[var(--line)] pt-[1.5vh] first:border-0 first:pt-0">
                           <span class="label pt-0.5 !tracking-normal">{String(k + 1).padStart(2, "0")}</span>
                           <div>
-                            <p class="m-0 text-[13.5px] leading-snug font-medium">{d.call} <span class="label ml-1 align-middle font-normal">{d.label}</span></p>
-                            <p class="mt-1.5 mb-0 text-[12px] leading-[1.6] text-mute"><span class="font-medium text-ink">Why.</span> {d.why} <span class="font-medium text-ink">Tradeoff.</span> {d.cost}</p>
+                            <p class="m-0 text-[13px] leading-snug font-medium">{d.call}</p>
+                            <p class="mt-1 mb-0 text-[12px] leading-[1.55] text-mute"><span class="font-medium text-ink">Why.</span> {d.why} <span class="font-medium text-ink">Tradeoff.</span> {d.cost}</p>
                           </div>
                         </li>
                       ))}
                     </ol>
                   )}
 
-                  {s.id === "measured" && (
-                    <>
-                      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
-                        {p.measured.map((m: any) => (
-                          <div class="border-t border-[var(--line)] pt-4">
-                            <p class="label mt-0 mb-2">{m.k}</p>
-                            <p class="m-0 text-[12.5px] leading-[1.6]">{m.v}</p>
-                          </div>
-                        ))}
-                      </div>
-                      {p.passLines && (
-                        <>
-                          <p class="label mt-[3.4vh] mb-1.5">Eval pack · pass lines</p>
-                          <p class="mt-0 mb-2.5 text-[11.5px] text-mute">{p.passNote}</p>
-                          <div class="overflow-x-auto">
-                            <table class="min-w-[460px] text-[11.5px]">
-                              <thead><tr class="border-b border-[var(--line-strong)]"><th class="label py-1.5 pr-3 font-medium">Check</th><th class="label px-3 py-1.5 font-medium">Target</th><th class="label py-1.5 pl-3 font-medium">Latest</th></tr></thead>
-                              <tbody>
-                                {p.passLines.map((r: any) => (
-                                  <tr class="border-b border-[var(--line)]"><td class="py-[0.9vh] pr-3">{r.check}</td><td class="px-3 py-[0.9vh] text-mute">{r.target}</td><td class="py-[0.9vh] pl-3">{r.latest}</td></tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        </>
-                      )}
-                    </>
+                  {s.id === "evaluation" && (
+                    <div class="flex flex-col">
+                      {p.evaluation.map((m: any) => (
+                        <div class="grid grid-cols-1 gap-1 border-t border-[var(--line)] py-[1.4vh] first:border-0 first:pt-0 sm:grid-cols-[170px_1fr] sm:gap-6">
+                          <p class="label m-0 pt-0.5">{m.k}</p>
+                          <p class="m-0 text-[12.5px] leading-[1.6]">{m.v}</p>
+                        </div>
+                      ))}
+                    </div>
                   )}
 
                   {s.id === "broke" && (
@@ -113,24 +103,26 @@ const summary = p.summary.replace(/class="text-ink"/g, 'class="text-ink font-med
                       {p.broke.map((b: any) => (
                         <div class="border-t border-[var(--line)] pt-[1.8vh] first:border-0 first:pt-0">
                           <p class="m-0 text-[13.5px] leading-snug font-medium">{b.what}</p>
-                          <p class="mt-1.5 mb-0 text-[12px] leading-[1.6] text-mute"><span class="font-medium text-ink">Pivot.</span> {b.fix} <span class="font-medium text-ink">Now.</span> {b.now}</p>
+                          <p class="mt-1.5 mb-0 text-[12px] leading-[1.6] text-mute"><span class="font-medium text-ink">Fix.</span> {b.fix}</p>
                         </div>
                       ))}
                     </div>
                   )}
 
                   {s.id === "learned" && (
-                    <div class="flex flex-col gap-[2.2vh]">
-                      {p.lessons.map((l: any) => (
-                        <div class="border-t border-[var(--line)] pt-[1.8vh] first:border-0 first:pt-0">
-                          <p class="display m-0 text-[15px] leading-snug tracking-[-0.01em]">{l.learned}</p>
-                          <p class="mt-1.5 mb-0 text-[12px] leading-[1.6] text-mute">{l.now}</p>
-                        </div>
-                      ))}
-                    </div>
+                    <>
+                      <div class="flex flex-col gap-[1.8vh]">
+                        {p.lessons.map((l: any) => (
+                          <div class="border-t border-[var(--line)] pt-[1.5vh] first:border-0 first:pt-0">
+                            <p class="display m-0 text-[14.5px] leading-snug font-medium tracking-[-0.01em]">{l.t}</p>
+                            <p class="mt-1 mb-0 text-[12px] leading-[1.6] text-mute">{l.b}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <p class="label mt-[3vh] mb-2">Where I'd take it next</p>
+                      <p class="m-0 text-[12.5px] leading-[1.6]">{p.next}</p>
+                    </>
                   )}
-
-                  {s.id === "next" && <p class="display m-0 text-[clamp(16px,2.2vh,20px)] leading-[1.4] font-light tracking-[-0.015em]">{p.next}</p>}
                 </div>
               </div>
             </section>
@@ -145,7 +137,7 @@ const summary = p.summary.replace(/class="text-ink"/g, 'class="text-ink font-med
     </div>
 
     <footer class="flex-none pb-[2.2vh] text-center">
-      <p class="m-0 text-[10px] tracking-[0.02em] text-dim">Built with {p.builtWith}</p>
+      <p class="m-0 text-[11px] tracking-[0.02em] text-mute">Built with {p.builtWith}</p>
     </footer>
   </div>
 

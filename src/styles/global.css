@@ -4,8 +4,8 @@
   --font-sans: "Geist Variable", system-ui, sans-serif;
   --font-display: "Manrope Variable", system-ui, sans-serif;
   --color-ink: #1d1d1f;
-  --color-mute: #74747a;
-  --color-dim: #9b9b96;
+  --color-mute: #5d5d62;
+  --color-dim: #66665f;
 }
 
 :root {
@@ -34,8 +34,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 ::selection { background: #1d1d1f; color: #f8f7f4; }
 
 .display { font-family: var(--font-display); }
-.eyebrow { font-size: 9.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--color-mute); font-weight: 500; margin-top: 0; }
-.label { font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-dim); font-weight: 500; }
+.eyebrow { font-size: 10.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--color-mute); font-weight: 500; margin-top: 0; }
+.label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-dim); font-weight: 500; }
 .ln { border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: border-color .3s; }
 .ln:hover { border-bottom-color: var(--color-ink); }
 .glass {
@@ -69,8 +69,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .list:has(.row:hover) .row:not(:hover) { filter: blur(2px); opacity: .28; }
 .nm { position: relative; z-index: 1; margin-top: -12px; transition: color .35s, letter-spacing .6s, margin-top .45s cubic-bezier(.2,.8,.2,1); }
 .sub { position: absolute; left: 0; right: 0; top: calc(50% + 7px); text-align: center; z-index: 1; transition: opacity .35s; }
-.row:hover .sub { opacity: 0; }
-.row:hover .nm { margin-top: 0; color: #fff; letter-spacing: .01em; }
+.row:hover .sub { color: var(--color-ink); }
+.row:hover .nm { letter-spacing: .01em; }
 .prev {
   position: absolute; left: 50%; top: 50%; z-index: 0;
   height: calc(var(--pitch) - 10px); width: auto; aspect-ratio: 3.1 / 1; max-width: none;
@@ -108,9 +108,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     display: block; position: absolute; top: 0; bottom: 0; right: 0; left: calc(var(--rail-w) + 80px);
     opacity: 0; visibility: hidden; transform: translateX(-24px);
     transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1), visibility 0s linear .6s;
-    overflow-y: auto; scrollbar-width: none;
+    overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(29,29,31,.25) transparent;
   }
-  .panel::-webkit-scrollbar { display: none; }
+  .panel::-webkit-scrollbar { width: 6px; }
+  .panel::-webkit-scrollbar-thumb { background: rgba(29,29,31,.22); border-radius: 6px; }
   .sec.open .panel { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1), visibility 0s; }
 }
 @media (max-width: 899px), (max-height: 639px) {
