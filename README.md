@@ -6,7 +6,7 @@ Live at https://fisher.pages.dev
 
 ## Stack
 
-Astro 7, Tailwind CSS 4, self-hosted Inter, static output on Cloudflare Pages. No analytics, no trackers, no client framework.
+Astro 7, Tailwind CSS 4, self-hosted Inter, static output on Cloudflare Pages. Locked single screen on desktop, scrolling on phones. No analytics, no trackers, no client framework.
 
 ## Run locally
 
@@ -19,5 +19,5 @@ npm run dev
 
 - `src/data/projects.json`: every case study (decisions, evals, failures, lessons)
 - `src/pages/work/[slug].astro`: the case study template
-- `src/pages/work/caedes-row/evals.astro`: the Caedes Row eval pack
+- Caedes Row eval pass lines live in its "How I measured it" panel
 - `public/media/`: concept animations, labeled CONCEPT until real recordings replace them

@@ -2,20 +2,9 @@
  {
   "slug": "raeiphi",
   "name": "RAEIPHI",
-  "art": "rings",
   "sub": "Occupancy from WiFi signals, no cameras",
   "eyebrow": "ML · Hardware · SaaS · 2026",
   "summary": "Occupancy sensing from WiFi signals, <span class=\"text-ink\">with no cameras or wearables.</span> Built for hotels that run without front-desk staff.",
-  "links": [
-   {
-    "label": "Live site ↗",
-    "href": "https://raeiphi.xyz",
-    "external": true
-   }
-  ],
-  "notes": [
-   "Private repo, walkthrough on request"
-  ],
   "hypothesis": "Operators will adopt occupancy data that can't be turned into surveillance.",
   "evidence": "model accuracy on synthetic data. Field validation on real nodes is next.",
   "measuredTitle": "How I measured it",
@@ -117,20 +106,18 @@
     "learned": "Complexity has to beat a baseline.",
     "now": "I ship the simple model first and measure the gap."
    }
-  ]
+  ],
+  "repo": {
+   "label": "ML repo on GitHub ↗",
+   "href": "https://github.com/30-1st/raeiphi-ml"
+  }
  },
  {
   "slug": "backlot",
   "name": "Backlot",
-  "art": "floats",
   "sub": "A four-agent team for X, human-approved",
   "eyebrow": "Agents · Platform policy · SaaS · 2026",
   "summary": "A four-agent team that runs agency work on X: research, strategy and campaigns, <span class=\"text-ink\">with a person approving every step and posting by hand.</span>",
-  "links": [],
-  "notes": [
-   "Private beta",
-   "Private repo, walkthrough on request"
-  ],
   "hypothesis": "Creators will pay for strategy they execute themselves, if every recommendation is specific to them and safe for their account.",
   "evidence": "a private beta on real client accounts. Paid validation is next.",
   "measuredTitle": "How I measured it",
@@ -241,20 +228,18 @@
     "learned": "Models are confident, not correct.",
     "now": "Outputs pass code checks, and agents ask rather than guess."
    }
-  ]
+  ],
+  "repo": {
+   "label": "GitHub ↗",
+   "href": "https://github.com/30-1st/backlot"
+  }
  },
  {
   "slug": "rein",
   "name": "Rein",
-  "art": "bars",
   "sub": "Trend research that starts with the creators",
   "eyebrow": "Agentic search · Pricing · Evals · 2026",
   "summary": "Finds what's rising in a niche, <span class=\"text-ink\">who's driving it and why it works.</span> Started as a Backlot agent; now its own product.",
-  "links": [],
-  "notes": [
-   "In build",
-   "Private repo, walkthrough on request"
-  ],
   "hypothesis": "The creators behind a trend are a stronger signal than the keywords around it.",
   "evidence": "live tests in three niches. Paying users are next.",
   "measuredTitle": "How I measured it",
@@ -365,36 +350,20 @@
     "learned": "Screens built before the agent show placeholders, not value.",
     "now": "I build the agent on a plain page first."
    }
-  ]
+  ],
+  "repo": {
+   "label": "Private repo, walkthrough on request"
+  }
  },
  {
   "slug": "caedes-row",
   "name": "Caedes Row",
-  "art": "chase",
   "sub": "A one-on-one mind game, tuned by simulation",
   "eyebrow": "Game design · Simulation · Agents · 2026",
   "summary": "A one-on-one hunter versus hunted game for phone and desktop, <span class=\"text-ink\">designed so reading your opponent beats luck.</span>",
-  "links": [
-   {
-    "label": "Play the preview ↗",
-    "href": "https://caedes-row.pages.dev",
-    "external": true
-   },
-   {
-    "label": "Eval pack →",
-    "href": "/work/caedes-row/evals/"
-   }
-  ],
-  "notes": [
-   "Private repo, walkthrough on request"
-  ],
   "hypothesis": "Simple controls with heavy choices make a mind game people replay.",
   "evidence": "simulation and greybox playtests. Live players are next.",
   "measuredTitle": "How I measured it",
-  "measuredLink": {
-   "label": "Full eval pack →",
-   "href": "/work/caedes-row/evals/"
-  },
   "next": "Final art from my references, online play, then a closed playtest that compares the simulator's predictions with what real players do.",
   "builtWith": "TypeScript, Three.js, Vite, Colyseus, Supabase with row-level security, Python balance analysis, Blender, Cloudflare Pages and six AI coding agents behind pull request gates",
   "decisions": [
@@ -502,25 +471,51 @@
     "learned": "AI coding agents move fast and need fences.",
     "now": "Branches, tests and my approval, with locked decisions out of reach."
    }
-  ]
+  ],
+  "repo": {
+   "label": "GitHub ↗",
+   "href": "https://github.com/30-1st/caedes-row"
+  },
+  "passLines": [
+   {
+    "check": "Each role’s win rate",
+    "target": "45 to 55%",
+    "latest": "51.2% hunter (run 10)"
+   },
+   {
+    "check": "Lineage drift from even",
+    "target": "5 points or less",
+    "latest": "Within 2.3 points (run 10)"
+   },
+   {
+    "check": "Obstacle layout edge for either role",
+    "target": "5% or less",
+    "latest": "Within 1.9 points (run 10)"
+   },
+   {
+    "check": "Round-one loser still wins the match",
+    "target": "25% or more",
+    "latest": "30.5% (run 10)"
+   },
+   {
+    "check": "Each AI level beats the one below",
+    "target": "60% or more",
+    "latest": "86.6% and 69.1% (run 08)"
+   },
+   {
+    "check": "Conditioning play beats random play",
+    "target": "Yes",
+    "latest": "75% to 31% (run 06)"
+   }
+  ],
+  "passNote": "Pass lines set before tuning. About 10,000 simulated matches per run; all held across runs 04 to 10."
  },
  {
   "slug": "vnnt",
   "name": "VNNT",
-  "art": "blobs",
   "sub": "Anonymous venting, private by architecture",
   "eyebrow": "Privacy · Security · PWA · 2026",
   "summary": "An anonymous venting app with a shared stream that fades and a narrator that responds to tone, <span class=\"text-ink\">where the browser never touches the database.</span>",
-  "links": [
-   {
-    "label": "vnnt.site ↗",
-    "href": "https://vnnt.site",
-    "external": true
-   }
-  ],
-  "notes": [
-   "Private repo, walkthrough on request"
-  ],
   "hypothesis": "People write more honestly when anonymity is enforced by architecture, not promised in a policy.",
   "evidence": "built and deployed. The relaunch will measure it.",
   "measuredTitle": "Security model",
@@ -601,6 +596,9 @@
     "learned": "Sometimes the fastest fix is a fresh start.",
     "now": "I weigh a rebuild honestly against the cost of patching."
    }
-  ]
+  ],
+  "repo": {
+   "label": "Private repo, walkthrough on request"
+  }
  }
 ]
