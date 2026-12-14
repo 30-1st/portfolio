@@ -5,18 +5,19 @@ const stack = "PyTorch · scikit-learn · TensorFlow · LangChain · pgvector ·
 ---
 <Layout title="Kymarli Fisher · AI products" description="Kymarli Fisher builds AI products and makes the calls that decide what ships. Decisions, evals and failure stories from five products.">
   <div class="screen items-center px-4">
-    <section class="relative mt-[5.5vh] flex h-[clamp(150px,18.5vh,176px)] w-[min(560px,92vw)] flex-none items-center justify-center max-[899px]:mt-8">
-      <i class="orb left-[2%] top-[4%] aspect-square w-[clamp(80px,12vh,108px)]" aria-hidden="true"></i>
-      <i class="arch right-[12%] top-[6%] h-[clamp(35px,5vh,48px)] w-[clamp(70px,10vh,96px)]" aria-hidden="true"></i>
-      <i class="orb right-[6%] bottom-[2%] aspect-square w-[clamp(42px,6.2vh,58px)] [animation-delay:-4s]" aria-hidden="true"></i>
-      <div class="glass relative rounded-3xl px-[38px] py-[2.3vh] text-center max-[899px]:px-6 max-[899px]:py-5">
-        <p class="eyebrow m-0">New York City metro · Remote</p>
-        <h1 class="display mt-[1.1vh] mb-0 text-[clamp(20px,2.8vh,26px)] leading-[1.12] font-light tracking-[-0.03em]">Product thinking with<br /><b class="font-semibold">an engineer's hands.</b></h1>
-        <p class="mt-[1.1vh] mb-0 text-[12.5px] text-mute">I build AI products and make the calls that decide what ships.</p>
+    <section class="mt-[5vh] flex flex-none justify-center max-[899px]:mt-10">
+      <div class="relative">
+        <i class="orb -left-[46px] -top-[30px] aspect-square w-[clamp(78px,11vh,100px)] max-[899px]:-left-[18px] max-[899px]:-top-[22px] max-[899px]:w-[64px]" aria-hidden="true"></i>
+        <i class="orb -right-[30px] -bottom-[24px] aspect-square w-[clamp(44px,6vh,56px)] max-[899px]:-right-[10px] max-[899px]:-bottom-[16px] max-[899px]:w-[36px] [animation-delay:-4s]" aria-hidden="true"></i>
+        <div class="glass relative w-[min(500px,86vw)] rounded-3xl px-10 py-[2.8vh] text-center max-[899px]:px-6 max-[899px]:py-6">
+          <p class="eyebrow m-0">New York City metro · Remote</p>
+          <h1 class="display mt-[1.4vh] mb-0 text-[clamp(20px,2.8vh,26px)] leading-[1.15] font-light tracking-[-0.03em]">Product thinking with<br /><b class="font-semibold">an engineer's hands.</b></h1>
+          <p class="mt-[1.4vh] mb-0 text-[12.5px] text-mute">I build AI products and make the calls that decide what ships.</p>
+        </div>
       </div>
     </section>
 
-    <p class="eyebrow mt-auto mb-[1.2vh] max-[899px]:mt-10">Products</p>
+    <p class="eyebrow mt-auto mb-[1.4vh] pt-[3.5vh] max-[899px]:mt-0 max-[899px]:pt-14">Products</p>
     <div class="list mb-auto flex flex-col items-center pb-[3vh]">
       {projects.map((p) => (
         <a class="row" href={`/work/${p.slug}/`}>
@@ -26,8 +27,8 @@ const stack = "PyTorch · scikit-learn · TensorFlow · LangChain · pgvector ·
       ))}
     </div>
 
-    <footer class="flex-none pb-[2.2vh] text-center">
-      <p class="m-0 text-[11px] tracking-[0.02em] text-mute min-[900px]:whitespace-nowrap">{stack}</p>
+    <footer class="mx-auto flex-none max-w-[min(1200px,92vw)] pb-[2.2vh] text-center">
+      <p class="m-0 text-[11px] tracking-[0.02em] leading-[1.7] text-mute min-[1240px]:whitespace-nowrap">{stack}</p>
     </footer>
   </div>
 </Layout>

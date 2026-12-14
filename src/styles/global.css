@@ -65,6 +65,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Home product list */
 .list { --pitch: clamp(58px, 10.4vh, 116px); }
+@media (max-width: 1239px) and (min-width: 900px) { .list { --pitch: clamp(56px, 9.4vh, 104px); } }
 .row { position: relative; height: var(--pitch); width: min(560px, 90vw); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: filter .5s, opacity .5s; }
 .list:has(.row:hover) .row:not(:hover) { filter: blur(2px); opacity: .28; }
 .nm { position: relative; z-index: 1; margin-top: -12px; transition: color .35s, letter-spacing .6s, margin-top .45s cubic-bezier(.2,.8,.2,1); }
