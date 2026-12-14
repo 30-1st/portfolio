@@ -2,7 +2,7 @@
 
 Decision-focused portfolio for my AI product work: the calls I made, how I measured them, and what broke.
 
-Live at https://fisher.pages.dev
+Live at https://mrfisher.pages.dev
 
 ## Stack
 
