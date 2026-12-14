@@ -17,60 +17,62 @@ const sections = [
   { id: "broke", t: "When it broke" },
   { id: "learned", t: "What I learned" },
   { id: "next", t: "What's next" },
-  { id: "stack", t: "Built with" },
 ];
+const summary = p.summary.replace(/class="text-ink"/g, 'class="text-ink font-medium"');
 ---
 <Layout title={`${p.name} · Kymarli Fisher`} description={plain(p.summary)}>
-  <div class="screen mx-auto max-w-[1280px] px-4 pb-16 sm:px-10 min-[900px]:pb-8">
-    <div class="case flex h-full flex-col [--rail-w:min(400px,34vw)]">
+  <div class="screen px-4 sm:px-12">
+    <div class="case min-h-0 flex-1 [--rail-w:min(340px,30vw)]">
+      <i class="orb right-[4%] top-[2%] aspect-square w-[clamp(70px,11vh,104px)] max-[899px]:hidden" aria-hidden="true"></i>
+
       <div class="flex h-full w-full flex-col min-[900px]:w-[var(--rail-w)]">
-        <div class="pt-[3vh]">
-          <p class="eyebrow mb-[1.6vh]">{p.eyebrow}</p>
-          <h1 class="m-0 text-[clamp(48px,8vh,80px)] leading-none font-light tracking-[-0.045em]">{p.name}</h1>
-          <p class="mt-[1.8vh] mb-0 text-[16px] leading-[1.55] text-mute" set:html={p.summary} />
-          <p class="mt-[1.8vh] mb-0 text-[13px]">
+        <div class="pt-[4vh]">
+          <p class="eyebrow mb-[1.4vh]">{p.eyebrow}</p>
+          <h1 class="display m-0 text-[clamp(30px,4.6vh,42px)] leading-none font-light tracking-[-0.04em]">{p.name}</h1>
+          <p class="mt-[1.6vh] mb-0 text-[12.5px] leading-[1.6] text-mute" set:html={summary} />
+          <p class="mt-[1.6vh] mb-0 text-[11.5px]">
             {p.repo.href
               ? <a class="ln" href={p.repo.href} target="_blank" rel="noopener">{p.repo.label}</a>
               : <span class="text-mute">{p.repo.label}</span>}
           </p>
         </div>
 
-        <div class="mt-[3vh] border-t border-[var(--line)]">
+        <div class="mt-[4vh] border-t border-[var(--line)]">
           {sections.map((s, n) => (
             <section class={`sec${n === 0 ? " open" : ""}`} data-sec={s.id}>
               <button type="button" class="rail-btn" aria-expanded={n === 0 ? "true" : "false"} aria-controls={`panel-${s.id}`}>
-                <span class="label w-6 !tracking-normal">{String(n + 1).padStart(2, "0")}</span>
-                <span class="t text-[16px]">{s.t}</span>
-                <span class="arrow" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.4" /></svg></span>
+                <span class="label w-5 !tracking-normal">{String(n + 1).padStart(2, "0")}</span>
+                <span class="t text-[13px]">{s.t}</span>
+                <span class="arrow" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke-width="1.4" /></svg></span>
               </button>
               <div class="panel" id={`panel-${s.id}`} role="region" aria-label={s.t}>
-                <div class="glass rounded-[22px] p-6 sm:p-8 max-[899px]:my-4 min-[900px]:mt-[3vh]">
-                  <p class="eyebrow mt-0 mb-5 max-[899px]:hidden">{s.t}</p>
+                <div class="glass max-w-[820px] rounded-3xl p-6 sm:px-9 sm:py-8 max-[899px]:my-4 min-[900px]:mt-[4vh]">
+                  <p class="eyebrow mb-[2.4vh] max-[899px]:hidden">{s.t}</p>
 
                   {s.id === "overview" && (
                     <>
-                      <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
                         {p.stats.map((st: any) => (
                           <div class="border-t border-[var(--line)] pt-4">
-                            <p class="m-0 text-[clamp(30px,4.4vh,42px)] leading-none font-light tracking-[-0.03em]">{st.v}</p>
-                            <p class="mt-3 mb-0 text-[13px] leading-normal text-mute">{st.l}</p>
+                            <p class="display m-0 text-[clamp(22px,3.2vh,30px)] leading-none font-light tracking-[-0.03em]">{st.v}</p>
+                            <p class="mt-2.5 mb-0 text-[11.5px] leading-normal text-mute">{st.l}</p>
                           </div>
                         ))}
                       </div>
-                      <p class="label mt-8 mb-3">Hypothesis</p>
-                      <p class="m-0 text-[clamp(20px,2.8vh,26px)] leading-[1.3] font-light">{p.hypothesis}</p>
-                      <p class="mt-4 mb-0 text-[14px] text-mute"><span class="text-ink">Evidence so far:</span> {p.evidence}</p>
+                      <p class="label mt-[4vh] mb-2.5">Hypothesis</p>
+                      <p class="display m-0 text-[clamp(16px,2.2vh,20px)] leading-[1.35] font-light tracking-[-0.015em]">{p.hypothesis}</p>
+                      <p class="mt-3 mb-0 text-[12px] text-mute"><span class="font-medium text-ink">Evidence so far:</span> {p.evidence}</p>
                     </>
                   )}
 
                   {s.id === "decisions" && (
                     <ol class="m-0 flex list-none flex-col gap-[2vh] p-0">
                       {p.decisions.map((d: any, k: number) => (
-                        <li class="flex gap-4 border-t border-[var(--line)] pt-[1.6vh] first:border-0 first:pt-0">
-                          <span class="label pt-1 !tracking-normal">{String(k + 1).padStart(2, "0")}</span>
+                        <li class="flex gap-4 border-t border-[var(--line)] pt-[1.8vh] first:border-0 first:pt-0">
+                          <span class="label pt-0.5 !tracking-normal">{String(k + 1).padStart(2, "0")}</span>
                           <div>
-                            <p class="m-0 text-[17px] leading-snug">{d.call} <span class="label ml-1 align-middle">{d.label}</span></p>
-                            <p class="mt-1.5 mb-0 text-[13.5px] leading-[1.55] text-mute"><span class="text-ink">Why.</span> {d.why} <span class="text-ink">Tradeoff.</span> {d.cost}</p>
+                            <p class="m-0 text-[13.5px] leading-snug font-medium">{d.call} <span class="label ml-1 align-middle font-normal">{d.label}</span></p>
+                            <p class="mt-1.5 mb-0 text-[12px] leading-[1.6] text-mute"><span class="font-medium text-ink">Why.</span> {d.why} <span class="font-medium text-ink">Tradeoff.</span> {d.cost}</p>
                           </div>
                         </li>
                       ))}
@@ -79,24 +81,24 @@ const sections = [
 
                   {s.id === "measured" && (
                     <>
-                      <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
                         {p.measured.map((m: any) => (
                           <div class="border-t border-[var(--line)] pt-4">
                             <p class="label mt-0 mb-2">{m.k}</p>
-                            <p class="m-0 text-[14px] leading-[1.6]">{m.v}</p>
+                            <p class="m-0 text-[12.5px] leading-[1.6]">{m.v}</p>
                           </div>
                         ))}
                       </div>
                       {p.passLines && (
                         <>
-                          <p class="label mt-7 mb-2">Eval pack · pass lines</p>
-                          <p class="mt-0 mb-3 text-[13px] text-mute">{p.passNote}</p>
+                          <p class="label mt-[3.4vh] mb-1.5">Eval pack · pass lines</p>
+                          <p class="mt-0 mb-2.5 text-[11.5px] text-mute">{p.passNote}</p>
                           <div class="overflow-x-auto">
-                            <table class="min-w-[480px] text-[13px]">
-                              <thead><tr class="border-b border-[var(--line)]"><th class="label py-2 pr-3 font-medium">Check</th><th class="label px-3 py-2 font-medium">Target</th><th class="label py-2 pl-3 font-medium">Latest</th></tr></thead>
+                            <table class="min-w-[460px] text-[11.5px]">
+                              <thead><tr class="border-b border-[var(--line-strong)]"><th class="label py-1.5 pr-3 font-medium">Check</th><th class="label px-3 py-1.5 font-medium">Target</th><th class="label py-1.5 pl-3 font-medium">Latest</th></tr></thead>
                               <tbody>
                                 {p.passLines.map((r: any) => (
-                                  <tr class="border-b border-white/10"><td class="py-2 pr-3">{r.check}</td><td class="px-3 py-2 text-mute">{r.target}</td><td class="py-2 pl-3">{r.latest}</td></tr>
+                                  <tr class="border-b border-[var(--line)]"><td class="py-[0.9vh] pr-3">{r.check}</td><td class="px-3 py-[0.9vh] text-mute">{r.target}</td><td class="py-[0.9vh] pl-3">{r.latest}</td></tr>
                                 ))}
                               </tbody>
                             </table>
@@ -110,8 +112,8 @@ const sections = [
                     <div class="flex flex-col gap-[2.2vh]">
                       {p.broke.map((b: any) => (
                         <div class="border-t border-[var(--line)] pt-[1.8vh] first:border-0 first:pt-0">
-                          <p class="m-0 text-[17px] leading-snug">{b.what}</p>
-                          <p class="mt-1.5 mb-0 text-[13.5px] leading-[1.55] text-mute"><span class="text-ink">Pivot.</span> {b.fix} <span class="text-ink">Now.</span> {b.now}</p>
+                          <p class="m-0 text-[13.5px] leading-snug font-medium">{b.what}</p>
+                          <p class="mt-1.5 mb-0 text-[12px] leading-[1.6] text-mute"><span class="font-medium text-ink">Pivot.</span> {b.fix} <span class="font-medium text-ink">Now.</span> {b.now}</p>
                         </div>
                       ))}
                     </div>
@@ -121,28 +123,30 @@ const sections = [
                     <div class="flex flex-col gap-[2.2vh]">
                       {p.lessons.map((l: any) => (
                         <div class="border-t border-[var(--line)] pt-[1.8vh] first:border-0 first:pt-0">
-                          <p class="m-0 text-[19px] leading-snug font-light">{l.learned}</p>
-                          <p class="mt-1.5 mb-0 text-[14px] leading-[1.6] text-mute">{l.now}</p>
+                          <p class="display m-0 text-[15px] leading-snug tracking-[-0.01em]">{l.learned}</p>
+                          <p class="mt-1.5 mb-0 text-[12px] leading-[1.6] text-mute">{l.now}</p>
                         </div>
                       ))}
                     </div>
                   )}
 
-                  {s.id === "next" && <p class="m-0 text-[clamp(20px,2.8vh,26px)] leading-[1.35] font-light">{p.next}</p>}
-
-                  {s.id === "stack" && <p class="m-0 text-[16px] leading-[1.75]">{p.builtWith}</p>}
+                  {s.id === "next" && <p class="display m-0 text-[clamp(16px,2.2vh,20px)] leading-[1.4] font-light tracking-[-0.015em]">{p.next}</p>}
                 </div>
               </div>
             </section>
           ))}
         </div>
 
-        <nav class="mt-auto flex items-baseline justify-between gap-6 pt-[3vh] text-[14px] max-[899px]:mt-10">
+        <nav class="mt-auto flex items-baseline justify-between gap-6 pt-[3vh] pb-[2vh] text-[12px] max-[899px]:mt-10">
           <a class="ln" href={`/work/${prev.slug}/`}>← {prev.name}</a>
           <a class="ln" href={`/work/${next.slug}/`}>{next.name} →</a>
         </nav>
       </div>
     </div>
+
+    <footer class="flex-none pb-[2.2vh] text-center">
+      <p class="m-0 text-[10px] tracking-[0.02em] text-dim">Built with {p.builtWith}</p>
+    </footer>
   </div>
 
   <script>

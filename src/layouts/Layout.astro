@@ -1,7 +1,6 @@
 ---
-import "@fontsource/inter/300.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
+import "@fontsource-variable/geist";
+import "@fontsource-variable/manrope";
 import "../styles/global.css";
 import projects from "../data/projects.json";
 
@@ -22,7 +21,7 @@ const stack = "PyTorch, scikit-learn, TensorFlow, LangChain, RAG with pgvector, 
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#b3b3b0" />
+    <meta name="theme-color" content="#f8f7f4" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -33,16 +32,16 @@ const stack = "PyTorch, scikit-learn, TensorFlow, LangChain, RAG with pgvector, 
   </head>
   <body>
     <header class="relative z-50 h-[var(--header-h)]">
-      <nav class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-5 px-4 sm:px-10">
-        <a href="/" class="flex items-center gap-3 text-[15px] font-medium tracking-[0.01em]">
-          <img src="/media/kymarli-fisher.jpg" alt="Kymarli Fisher" width="34" height="34" class="h-[34px] w-[34px] rounded-full border border-white/50 object-cover shadow-[0_4px_14px_rgba(0,0,0,0.25)]" />
+      <nav class="flex h-full items-center justify-between gap-5 px-4 sm:px-12">
+        <a href="/" class="flex items-center gap-2.5 text-[13px] font-medium">
+          <img src="/media/kymarli-fisher.jpg" alt="Kymarli Fisher" width="28" height="28" class="h-7 w-7 rounded-full object-cover" />
           <span class="max-sm:hidden">Kymarli Fisher</span>
         </a>
-        <div class="flex items-center gap-5 text-sm font-medium sm:gap-8">
+        <div class="flex items-center gap-5 text-[13px] text-ink/75 sm:gap-8">
           <div class="ddw">
             <button type="button" class="py-2" aria-haspopup="true" aria-expanded="false" data-dd>Work</button>
-            <div class="dd glass absolute top-full -left-[18px] flex w-[190px] flex-col rounded-[14px] p-2">
-              {projects.map((p) => <a href={`/work/${p.slug}/`} class="rounded-lg px-3 py-2.5 hover:bg-white/10">{p.name}</a>)}
+            <div class="dd glass absolute top-full -left-[18px] flex w-[180px] flex-col rounded-2xl p-2 text-ink">
+              {projects.map((p) => <a href={`/work/${p.slug}/`} class="rounded-lg px-3 py-2.5 hover:bg-black/5">{p.name}</a>)}
             </div>
           </div>
           <button type="button" data-open="about">About</button>
@@ -60,23 +59,22 @@ const stack = "PyTorch, scikit-learn, TensorFlow, LangChain, RAG with pgvector, 
         <button type="button" class="absolute top-5 right-6 text-2xl font-light" aria-label="Close" data-close>×</button>
         <div class="pane" data-pane="about">
           <p class="eyebrow mb-7">About</p>
-          <p class="m-0 text-[22px] leading-[1.45] font-light">I take AI products from idea to launch: the spec, the model, the evals and the go-to-market.</p>
-          <p class="mt-6 mb-0 text-[15px] leading-[1.7] text-mute">Before AI, I ran e-commerce products end to end, managed creator brands and led a sales team, so distribution, pricing and platform rules are in my specs from the first draft.</p>
+          <p class="display m-0 text-[20px] leading-[1.4] font-light tracking-[-0.02em]">I take AI products from idea to launch: the spec, the model, the evals and the go-to-market.</p>
+          <p class="mt-5 mb-0 text-[13px] leading-[1.7] text-mute">Before AI, I ran e-commerce products end to end, managed creator brands and led a sales team, so distribution, pricing and platform rules are in my specs from the first draft.</p>
           <p class="label mt-9 mb-3">Certified</p>
-          <p class="m-0 text-[15px]">IBM Machine Learning with Python</p>
+          <p class="m-0 text-[13px]">IBM Machine Learning with Python</p>
           <p class="label mt-8 mb-3">Tech stack</p>
-          <p class="m-0 text-[13px] leading-[1.8] text-mute">{stack}</p>
-          <button type="button" class="ln mt-10 text-sm" data-open="contact">Get in touch →</button>
+          <p class="m-0 text-[12px] leading-[1.8] text-mute">{stack}</p>
+          <button type="button" class="ln mt-9 text-[13px]" data-open="contact">Get in touch →</button>
         </div>
         <div class="pane" data-pane="contact">
           <p class="eyebrow mb-9">Contact</p>
           <div class="relative mx-auto w-fit p-4">
-            <svg class="spin absolute inset-0 h-full w-full" aria-hidden="true" viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-dasharray="1 6"></circle></svg>
-            <img src="/media/kymarli-fisher.jpg" alt="Kymarli Fisher" width="200" height="200" loading="lazy" class="block h-[200px] w-[200px] rounded-full border border-white/50 object-cover shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)]" />
+            <img src="/media/kymarli-fisher.jpg" alt="Kymarli Fisher" width="200" height="200" loading="lazy" class="block h-[180px] w-[180px] rounded-full object-cover shadow-[0_30px_60px_-30px_rgba(29,29,31,0.5)]" />
           </div>
-          <p class="mt-7 mb-1 text-center text-[30px] font-light tracking-[-0.02em]">Kymarli Fisher</p>
-          <p class="mt-0 mb-9 text-center text-sm text-mute">New York City metro · Remote</p>
-          <div class="flex flex-col items-center gap-5 text-[15px]">
+          <p class="display mt-6 mb-1 text-center text-[24px] font-light tracking-[-0.02em]">Kymarli Fisher</p>
+          <p class="mt-0 mb-8 text-center text-[12px] text-mute">New York City metro · Remote</p>
+          <div class="flex flex-col items-center gap-4 text-[13px]">
             <a class="ln" href="mailto:kymarlifisher15@gmail.com">kymarlifisher15@gmail.com</a>
             <a class="ln" href="https://github.com/30-1st" target="_blank" rel="noopener">GitHub</a>
             <a class="ln" href="/Kymarli-Fisher-Resume.pdf#toolbar=0&navpanes=0" target="_blank" rel="noopener">Resume</a>
